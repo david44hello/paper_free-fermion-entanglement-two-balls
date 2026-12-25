@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "FreeFermionEntanglement.theorem_1_1",
+    "FreeFermionEntanglement.corollary_1_4",
+    "FreeFermionEntanglement.theorem_1_5_a",
+    "FreeFermionEntanglement.theorem_1_5_b",
+    "FreeFermionEntanglement.theorem_1_5_c"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
