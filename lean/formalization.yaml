@@ -1,0 +1,165 @@
+version: v0.4
+project:
+  name: >-
+    Universal Lower Bounds for Free-Fermion Entanglement and Fourier Concentration Operators on R^d and Z^d
+  description: >-
+    Five unconditional compared theorems on the variance V(A, B) of Fourier concentration operators in R^d and on the
+    lattice Z^d, for all dimensions d >= 1, with no regularity assumption on the boundaries and no external hypotheses.
+    (theorem_1_1) For every d >= 1 there exists c_d > 0 such that for all measurable sets A, B in R^d of finite
+    positive volume, with angular-frequency mean X = (2 pi)^{-d} |A| |B|, V(A, B) >= c_d X^{1 - 1/d} ln(2 + X) if
+    X >= 1, V(A, B) >= X / 32 if X <= 1, and V(A, B) >= 2^{-3(d+1)} (512 d 48^{1/d})^{-1} X^{1 - 1/d} log_2 X if
+    X >= 16. (corollary_1_4) For every d >= 1 there exists c_d' > 0 such that for every measurable A in R^d of finite
+    positive volume and every measurable integrable symbol 0 <= b <= 1 with positive integral and
+    X = (2 pi)^{-d} |A| int b >= 1, V_dpp(A, b) = X - (2 pi)^{-2d} int_A int_A |b_hat(y - x)|^2 dx dy >= c_d'
+    X^{1 - 1/d} ln(2 + X). (theorem_1_5_a) There exists a dimension-independent constant c > 0 such that for every
+    d >= 1, finite nonempty A in Z^d, and measurable B in T^d = (R / Z)^d (with normalized Haar probability measure
+    vol(T^d) = 1, matching (2 pi)^{-d} |B| on (R / 2 pi Z)^d) with 0 < vol(B) < 1 and
+    X = |A| min(vol(B), 1 - vol(B)), V(A, B) >= c ln(2 + X) if X >= 1 and V(A, B) >= X / 32 if X <= 1.
+    (theorem_1_5_b) For every d >= 1 and measurable B in T^d (vol(T^d) = 1) with 0 < vol(B) < 1 whose essential
+    translation stabilizer G = {p in T^d : vol(B \ (B + p)) = 0} up to null sets is finite, there exists c_B > 0 such
+    that V(A, B) >= c_B |A|^{1 - 1/d} ln(2 + |A|) for every finite nonempty A in Z^d. (theorem_1_5_c) For every
+    d >= 1 and measurable B in T^d (vol(T^d) = 1) with 0 < vol(B) < 1 and essential stabilizer G = {0}, there exists
+    c_B > 0 such that V(A, B) >= c_B |dA| for every finite nonempty A in Z^d, where dA is the set of nearest-neighbor
+    lattice edges (x, y) in A x (Z^d \ A) with l^1 distance 1. All five compared theorems use only Lean's three
+    standard axioms with no external hypotheses. Theorem 1.6 is proved in the same library from published results that
+    are assumed by name (with surface measures, convex bodies K_A, K_B, and S_alpha(t) entering through assumed
+    properties). It is not one of the statements that the registry compares. The pointwise scalar inequalities behind
+    equation (1.2) (for t in [0, 1], alpha > 0) and affine invariance (for d >= 1, invertible linear M, and measurable
+    A, B of finite volume) are proved in the same library with no external result assumed; Corollaries 1.2 and 1.3 and
+    the Section 7 two-ball upper bound are proved there from hypotheses listed in WHAT_TO_READ.md (for d = 1 the decay
+    hypothesis of the upper bound is proved too).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.CA, math.PR, math.MG]
+  msc2020: [82B10, 42B10, 60G55, 52A20]
+sources:
+- title: "Two Balls Minimize Free-Fermion Entanglement Across Every Region and Fermi Sea, up to a Constant Factor"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25627286
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25627286
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25627286 is the concept DOI for all versions. The theorem numbers are those of
+    version 1 (10.5281/zenodo.25627287).
+- title: "The Brunn-Minkowski inequality"
+  authors: [R. J. Gardner]
+  id: 10.1090/S0273-0979-02-00941-2
+  type: paper
+  location: https://doi.org/10.1090/S0273-0979-02-00941-2
+  relationship: background
+  note: >-
+    Bull. Amer. Math. Soc. 39 (2002), 355-405. Brunn-Minkowski is proved directly inside the library via a vendored
+    Apache-2.0 Prékopa-Leindler development.
+- title: "On measure of sum sets. II. The sum-theorem for the torus"
+  authors: [A. M. Macbeath]
+  id: 10.1017/S0305004100028012
+  type: paper
+  location: https://doi.org/10.1017/S0305004100028012
+  relationship: background
+  note: >-
+    Proc. Cambridge Philos. Soc. 49 (1953), 40-43. The torus sumset inequality is proved directly inside the library
+    via a vendored Apache-2.0 development.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Universal Lower Bounds for Free-Fermion Entanglement and Fourier Concentration Operators on R^d and Z^d
+  abstract: >-
+    Unconditional machine-checked proofs of Theorem 1.1, Corollary 1.4, and Theorem 1.5(a)-(c) of the source paper,
+    using only Lean's three standard axioms. For measurable sets A, B in R^d (d >= 1) of finite positive volume, with
+    X = (2 pi)^{-d} |A| |B|, the Fourier concentration variance V(A, B) satisfies V(A, B) >= c_d X^{1-1/d} ln(2+X) for
+    X >= 1 and V(A, B) >= X/32 for X <= 1 without any boundary regularity assumptions. With X = (2 pi)^{-d} |A| int b
+    instead, the same surface-times-logarithm lower bound holds for X >= 1 for translation-invariant determinantal
+    point processes on measurable A of finite positive volume with measurable integrable symbol 0 <= b <= 1 of positive
+    integral (Corollary 1.4). On the integer lattice Z^d (d >= 1), for every finite nonempty A in Z^d and measurable B
+    in T^d = (R/Z)^d (with normalized Haar measure vol(T^d) = 1) with 0 < vol(B) < 1 and
+    X = |A| min(vol(B), 1 - vol(B)), V(A, B) >= c ln(2+X) holds for X >= 1 and V(A, B) >= X/32 for X <= 1 with a
+    dimension-independent constant c > 0 (Theorem 1.5(a)), V(A, B) >= c_B |A|^{1-1/d} ln(2+|A|) holds whenever B has
+    finite essential translation stabilizer G up to null sets (Theorem 1.5(b)), and V(A, B) >= c_B |dA| (for
+    nearest-neighbor boundary edges dA leaving A) holds when G = {0} (Theorem 1.5(c)). The pointwise scalar
+    inequalities behind equation (1.2) (for t in [0, 1], alpha > 0) and affine invariance (for d >= 1, invertible
+    linear M, and measurable A, B of finite volume) are proved in the same library with no external result assumed;
+    Corollaries 1.2 and 1.3, Theorem 1.6, and the Section 7 two-ball upper bound are proved there from hypotheses
+    listed in WHAT_TO_READ.md (for the upper bound in d = 1 the decay hypothesis is proved too), outside the registry
+    comparison.
+status:
+  scope: >-
+    The five compared theorems state Theorem 1.1, Corollary 1.4, and Theorem 1.5(a)-(c) unconditionally from Lean's
+    three standard axioms. The library also proves the pointwise scalar entropy inequalities behind equation (1.2)
+    (and, given ContinuumSpectralData, the trace-entropy inequalities (1.2) for X >= 1 in Corollary 1.2), affine
+    invariance of V, Corollaries 1.2 and 1.3, Theorem 1.6 (in a form where the surface measures, convex bodies K_A,
+    K_B, and S_alpha(t) enter through assumed properties, with two-ball equality given a sphere measure sigma with
+    mass d omega_d and projection integral 2 omega_{d-1}), and the Section 7 two-ball upper bound (from named
+    hypotheses where applicable, with no custom axioms; for d = 1 the decay hypothesis is proved unconditionally),
+    together with Lemma 2.1 (on Z^d with 1 + 2|A| in the first claim, and on T^d for vol(B) <= 1/2), Lemma 3.1 and
+    Proposition 3.2 (s in L^1 cap L^2 on R^d, s of finite support on Z^d), eq. (3.3) on R^d, and two conditional
+    witnesses. Theorem 1.6 is proved in the same library from published results that are assumed by name. It is not
+    one of the statements that the registry compares. Not formalized are eq. (1.1) and the Corollary 1.4 variance as
+    operator-trace identities, eq. (1.3) as a boundary integral, eq. (1.4) as a theorem, trace-entropy inequalities
+    (1.2) for 0 < X < 1 and on Z^d, the lattice CLT remark after Corollary 1.3, the Section 7 remark on the entropies
+    of two balls, sharpness counterexamples and equality characterization remarks, and Bessel-function decay for the
+    unit ball in d >= 2 (proved unconditionally for d = 1). CLAIM_MAP.tsv names each item.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    On R^d, V_cont is defined directly by the Hilbert-Schmidt double integral over A x A^c, and V_dpp is defined as
+    X_dpp minus the double integral over A x A, rather than via unbounded-domain trace-class operators on L^2(R^d).
+    In all five compared theorems, MeasurableSet and Measurable denote Borel measurability in Mathlib rather than
+    Lebesgue measurability (changing a set on a null set leaves V, X, and phi unchanged). On the lattice, the torus
+    (R / 2 pi Z)^d is represented by UnitAddTorus (Fin d) with Haar probability measure volume = 1, matching
+    (2 pi)^{-d} times Lebesgue measure on (R / 2 pi Z)^d. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: FreeFermionEntanglement
+  statements:
+  - source: "Theorem 1.1: for every d >= 1 there is c_d > 0 such that for all measurable A, B in R^d of finite positive volume, with X = (2 pi)^{-d} |A| |B|, V(A, B) >= c_d X^{1-1/d} ln(2+X) if X >= 1, V(A, B) >= X/32 if X <= 1, and V(A, B) >= 2^{-3(d+1)} (512 d 48^{1/d})^{-1} X^{1-1/d} log_2 X if X >= 16."
+    lean: FreeFermionEntanglement.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.4: for every d >= 1 there is c_d' > 0 such that for every measurable A in R^d of finite positive volume and measurable integrable symbol 0 <= b <= 1 with positive integral and X = (2 pi)^{-d} |A| int b >= 1, Tr(T - T^2) >= c_d' X^{1-1/d} ln(2+X)."
+    lean: FreeFermionEntanglement.corollary_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5(a): there is a dimension-independent constant c > 0 such that for every d >= 1, finite nonempty A in Z^d, and measurable B in (R / 2 pi Z)^d with 0 < |B| < (2 pi)^d (represented on UnitAddTorus (Fin d) with 0 < vol(B) < 1 and X = |A| min(vol(B), 1 - vol(B))), V(A, B) >= c ln(2+X) if X >= 1 and V(A, B) >= X/32 if X <= 1."
+    lean: FreeFermionEntanglement.theorem_1_5_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5(b): for d >= 1 and measurable B in (R / 2 pi Z)^d with 0 < |B| < (2 pi)^d (0 < vol(B) < 1 on UnitAddTorus (Fin d)) and finite essential translation stabilizer G up to null sets, there is c_B > 0 such that V(A, B) >= c_B |A|^{1-1/d} ln(2+|A|) for every finite nonempty A in Z^d."
+    lean: FreeFermionEntanglement.theorem_1_5_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5(c): for d >= 1 and measurable B in (R / 2 pi Z)^d with 0 < |B| < (2 pi)^d (0 < vol(B) < 1 on UnitAddTorus (Fin d)) and trivial essential translation stabilizer G = {0}, there is c_B > 0 such that V(A, B) >= c_B |dA| for every finite nonempty A in Z^d, where dA is the set of nearest-neighbor lattice edges leaving A."
+    lean: FreeFermionEntanglement.theorem_1_5_c
+    module: RegistryChallenge
+    status: proved
