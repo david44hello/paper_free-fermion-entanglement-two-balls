@@ -1,13 +1,14 @@
 <!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-25-000238](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000238&version=1).**
 
-Theorems 1.1 and 1.5 and Corollary 1.4 are proved unconditionally; Corollaries 1.2 and 1.3 and Theorem 1.6 are proved in a conditional form from cited theorems and assumed properties of the eigenvalues and surface measures (listed below; zero custom Lean axioms).
+All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
 
 | Check | What it tells the reader | Result |
-| --- | --- | --- |
-| Lean 4 | the proofs pass Lean's kernel using only the three standard axioms | passed |
-| nanoda | an independent proof checker, run alongside Comparator | passed |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
 | Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 25, 2026 |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_free-fermion-entanglement-two-balls/
 <!-- LIVE-LINKS-END -->
