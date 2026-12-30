@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-30 22:30:14 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `bb68a3d3bb1fbb3a5e7bcce18b24f56c340ed274117ee2761903a726df768c7d`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-30 22:30:08 UTC** (signed by DigiCert, serial `0x8D26054ED8DE1C72B8E9FA33D7A40909`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-30 22:30 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #982368 at 2026-12-30 22:36:42 UTC** (block hash `00000000000000000000c1f80242d1d4088843ffe0fa244171f969bbbb4c40d7`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `bb68a3d3bb1fbb3a5e7bcce18b24f56c340ed274117ee2761903a726df768c7d`) at **`2026-12-30 22:30:08 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `free_fermion_entanglement_v3.pdf.tsr` certifies `free_fermion_entanglement_v3.pdf` (SHA-256 `3f8ae13676fdddc30a9bdf55a28e3ad2266e58a093e22372273328d78de428a5`) at **`2026-12-30 22:30:08 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `bb68a3d3bb1fbb3a5e7bcce18b24f56c340ed274117ee2761903a726df768c7d`) — **Pending Bitcoin confirmation — submitted 2026-12-30 22:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `free_fermion_entanglement_v3.pdf.ots` certifies `free_fermion_entanglement_v3.pdf` (SHA-256 `3f8ae13676fdddc30a9bdf55a28e3ad2266e58a093e22372273328d78de428a5`) — **Pending Bitcoin confirmation — submitted 2026-12-30 22:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `bb68a3d3bb1fbb3a5e7bcce18b24f56c340ed274117ee2761903a726df768c7d`) — **Confirmed in Bitcoin block #982368 at `2026-12-30 22:36:42 UTC`** (block `00000000000000000000c1f80242d1d4088843ffe0fa244171f969bbbb4c40d7`).
+- **OpenTimestamps (`.ots`):** `free_fermion_entanglement_v3.pdf.ots` certifies `free_fermion_entanglement_v3.pdf` (SHA-256 `3f8ae13676fdddc30a9bdf55a28e3ad2266e58a093e22372273328d78de428a5`) — **Confirmed in Bitcoin block #982368 at `2026-12-30 22:36:42 UTC`** (block `00000000000000000000c1f80242d1d4088843ffe0fa244171f969bbbb4c40d7`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25811118
