@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "Two Balls Minimize Free-Fermion Entanglement Across Every Region and Fermi Sea, up to a Constant Factor"
+title: "Free Fermions Are Least Entangled When Region and Fermi Sea Are Balls, up to a Constant Factor"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-25
+version: "v3"
+date-released: 2026-12-30
 doi: "10.5281/zenodo.25627286"
 repository-code: "https://github.com/david44hello/paper_free-fermion-entanglement-two-balls"

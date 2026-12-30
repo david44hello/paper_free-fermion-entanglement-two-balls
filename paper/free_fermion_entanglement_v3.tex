@@ -1,0 +1,615 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.05}
+\definecolor{provedrow}{HTML}{DDF3E4}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Free Fermions Are Least Entangled When Region and Fermi Sea Are Balls, up to a Constant Factor},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,d}
+\newcommand{\cV}{\mathcal V}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Free fermions are least entangled for balls, up to a constant]{Free Fermions Are Least Entangled When Region and Fermi Sea Are Balls, up to a Constant Factor}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 42B10, 60G55, 52A20}
+\keywords{free fermions, entanglement entropy, Fourier concentration operators, determinantal point processes, Brunn--Minkowski inequality, projection bodies}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25627287}{December 25, 2026, 11:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LGNTM.BGFFC}{mathpreprints.org/LGNTM.BGFFC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Can a clever region, or a clever Fermi sea, avoid the entanglement that a ball has in a free Fermi gas? We prove that no choice can, up to a constant factor. Earlier lower bounds treat one shape of the region at a time. For every region in $\R^d$ and every set of occupied momenta, measurable and of finite volume, the variance of the number of particles in the region, the entanglement entropy and all R\'enyi entropies are at least $c_d\,X^{1-1/d}\log(2+X)$. Here $X\ge1$ is the mean number of particles in the region, and $c_d>0$ depends only on $d$. This is the order for two balls. It follows that the number of particles is asymptotically Gaussian whenever its mean tends to infinity. If the Fermi sea is a ball, then every large region has at least $88$ percent of the variance of a ball of the same volume for $d=2$, and $91$ percent for $d=3$. On the lattice we prove a lower bound of the same order for all finite regions, with a constant that depends on the Fermi sea, unless the Fermi sea decouples the lattice into chains or layers. If fixed sets with regular boundaries are dilated, two balls have the smallest leading term at the same $X$. For $d\ge3$ this uses an inequality for projection bodies that Petty conjectured in 1971 and that was proved in 2026.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LGNTM.BGFFC}{mathpreprints.org/LGNTM.BGFFC} and \href{https://github.com/david44hello/paper_free-fermion-entanglement-two-balls/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 11:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25627287}{doi:10.5281/zenodo.25627287} (latest \href{https://doi.org/10.5281/zenodo.25627286}{25627286}) \textperiodcentered{} \href{https://github.com/david44hello/paper_free-fermion-entanglement-two-balls/tree/v1}{GitHub v1}
+\item \textbf{2026-12-25, 16:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25634064}{doi:10.5281/zenodo.25634064} (latest \href{https://doi.org/10.5281/zenodo.25627286}{25627286}) \textperiodcentered{} \href{https://github.com/david44hello/paper_free-fermion-entanglement-two-balls/tree/v2}{GitHub v2}
+\item \textbf{2026-12-30, 22:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25811118}{doi:10.5281/zenodo.25811118} (latest \href{https://doi.org/10.5281/zenodo.25627286}{25627286}) \textperiodcentered{} \href{https://github.com/david44hello/paper_free-fermion-entanglement-two-balls/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\scriptsize\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_free-fermion-entanglement-two-balls/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+\suppressfloats
+Mark a region $A$ in a gas of free electrons. How strongly is the inside of $A$ entangled with the outside, and how strongly does the number of electrons in $A$ fluctuate? The growth of entanglement indicates how well a quantum state can be approximated by tensor networks, a standard tool for simulating quantum matter on a computer. In many systems it obeys an area law: it grows like the surface of the region \cite{ECP}. Metals are the standard exception \cite{GioevKlich,Wolf}. If $A$ is a ball of radius $R$ and the electrons fill the momenta in a ball of radius $k_{\rm F}$, then the entropy and the variance of the number of electrons in $A$ are both of the order $(k_{\rm F}R)^{d-1}\log(k_{\rm F}R)$, the surface times a logarithm \cite{HLS,LSS}. The variance can now be measured. In a recent experiment the atoms of an ideal Fermi gas in two dimensions were counted one by one in small regions \cite{Dixmerias}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_variance_floor.pdf}
+\caption{Variance of the number of particles in a region of the plane. The curves are examples for a round Fermi sea. (a)~For a disc of growing radius the order $\sqrt X\log X$ was known, as for every other fixed regular shape. Whether a pair of sets can lie below the disc was open. (b)~No region and no Fermi sea has a variance in the red region below the new bound. Its border is the explicit bound of Remark~\ref{rem:riesz}, about $0.4\sqrt X$, drawn to scale. Theorem~\ref{ad:thm:main} adds the factor $\log X$, with a small constant that is not optimized, so that no pair of sets lies below the disc by more than a constant factor. Pairs in the narrow gray strip between the new bound and the disc are not excluded by our bounds. If one of the two sets is a disc, there are none far below the curve of the disc (Theorem~\ref{thm:oneball}). The other two curves are for islands of radius $1/k_{\rm F}$ and for Sierpi\'nski carpets with cells of side $2/k_{\rm F}$. All curves are computed from \eqref{ad:eq:Vformula}, and they stay the same if region and Fermi sea swap roles.}
+\label{fig:floor}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_sharp_constant.pdf}
+\caption{The constant in front of $X^{1-1/d}\log X$ for a large square or cube, if the Fermi sea is another square or cube that is turned by an angle, divided by the constant for two balls. (a)~Widom's formula gives the value for each pair of shapes. (b)~By Theorem~\ref{ad:thm:sharp} no pair lies below two balls, for the variance and for every entropy $\mathsf S_\alpha$ with $0<\alpha<\infty$. Two parallel squares are as good as two discs, and two parallel cubes lie above two balls by the factor $1.026$.}
+\label{fig:sharp}
+\end{figure}
+
+\begin{table}[b!]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+ & Regions & Fermi seas & Order & Constant\\
+\midrule
+\multicolumn{5}{l}{\textbf{Previously known}}\\
+Landau, Widom \cite{LandauWidom} & intervals, dilated & intervals & $\log t$ & exact\\
+Soshnikov \cite{Soshnikov00} (remark) & intervals & condition at the ends & $\log L$ & exact\\
+Wolf \cite{Wolf} & cubes in $\Z^d$ & finite Fermi surface & $L^{d-1}\log L$ & $B$\\
+Gioev, Klich \cite{Gioev,GioevKlich} & a fixed $C^1$ set, dilated & a fixed $C^1$ set & $t^{d-1}\log t$ & $A$ and $B$\\
+Farkas, Zimbor\'as \cite{FZ1,FZ2} & cubes in $\Z^d$ & \textbf{every set} & $L^{d-1}\log L$ & $B$\\
+Widom's formula \cite{HLS,LSS,Sobolev13,Sobolev15} & a regular set, dilated & a regular set & $t^{d-1}\log t$ & exact\\
+\midrule
+\multicolumn{5}{l}{\textbf{This paper}}\\
+\rowcolor{provedrow}Theorem~\ref{ad:thm:main} & \textbf{every set in} $\R^d$ & \textbf{every set} & $X^{1-1/d}\log X$ & \textbf{only} $d$\\
+\rowcolor{provedrow}Theorem~\ref{ad:thm:lattice}(b) & \textbf{every finite set in} $\Z^d$ & no chains or layers & $\abs A^{1-1/d}\log\abs A$ & $B$\\
+\rowcolor{provedrow}Theorem~\ref{ad:thm:sharp} & a regular set, dilated & a regular set & $X^{1-1/d}\log X$ & least for balls\\
+\rowcolor{provedrow}Theorem~\ref{thm:oneball} & \textbf{every set in} $\R^d$ & a ball & $X^{1-1/d}\log X$ & $81\%$ of a ball\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Lower bounds with a logarithm for the variance and the entropy of free fermions, for sets of finite volume. Here $L$ is the side length of a cube or the length of an interval, and $t$ is the dilation factor. The last column states what the constant depends on. For all regions of the lattice a condition on the Fermi sea is necessary if $d\ge2$, but not for cubes.}
+\label{tab:known}
+\end{table}
+
+The logarithm has been proved for one shape at a time, for a cube or for a fixed region that is made larger and larger, and in dimension $d\ge2$ the constants depend on the Fermi sea (Table~\ref{tab:known}). In their review of area laws Eisert, Cramer and Plenio ask about ``the exact role of the Fermi surface in the study of area laws in fermionic critical models'' \cite[Section~VII]{ECP}. For free fermions one can ask more concretely: can a clever region, or a clever set of occupied momenta, avoid the entanglement that a ball has?
+
+We show that this is impossible, up to a constant factor. Let $A$ be any region in $\R^d$ and $B$ any set of occupied momenta, both of finite volume, and let $X\ge1$ be the mean number of particles in $A$. Then the variance and all entropies are at least
+\[
+ c_d\,X^{1-1/d}\log(2+X)\qquad\text{(Theorem~\ref{ad:thm:main} and Corollary~\ref{ad:cor:fermions})},
+\]
+where $c_d>0$ depends only on the dimension $d$. Two balls have this order, so up to a constant factor they are the best choice. The boundaries of $A$ and $B$ may be as irregular as one likes (Figure~\ref{fig:floor}). If the Fermi sea is round, then for large $X$ every region has at least $88$ percent of the variance of a disc for $d=2$, and at least $91$ percent of the variance of a ball for $d=3$ (Theorem~\ref{thm:oneball}). We compare $A$ with a ball of the same volume, and not with the surface of $A$ itself: the entropy of a long thin tube is only of the order of its own surface.
+
+If $A$ and $B$ are fixed sets with regular boundaries and $A$ is dilated, then the leading term is known explicitly from Widom's formula. Here we find the sharp constant: among all shapes two balls make it smallest (Theorem~\ref{ad:thm:sharp} and Figure~\ref{fig:sharp}).
+
+The reason for the main bound is short. Call a shift $h$ an almost-period of $A$ if $A$ and $A+h$ are nearly the same set. The variance is a weighted integral of the volumes $\abs{A\setminus(A+h)}$ over the shifts $h$, so it can be small only if $A$ has many almost-periods. But by the Brunn--Minkowski inequality no set in $\R^d$ has many more of them than a ball. The same holds for $B$. On each length scale these two facts give the same contribution, and the number of scales is the logarithm. We explain this after Theorem~\ref{ad:thm:main}, and Sections~\ref{ad:sec:levels} to~\ref{ad:sec:log} give the proof.
+
+\subsection{All pairs of sets}
+Let $A,B\subset\R^d$, $d\ge1$, be measurable sets with $0<\abs A,\abs B<\infty$. Let $P_A$ be the multiplication by the indicator function $\one_A$ in $L^2(\R^d)$, and $Q_B$ the projection onto the functions whose Fourier transform vanishes outside $B$. The operator
+\[
+ T=T_{A,B}=P_AQ_BP_A,\qquad 0\le T\le1,\qquad X:=\Tr T=(2\pi)^{-d}\abs A\abs B ,
+\]
+is called the \emph{Fourier concentration operator} of the pair. If $P_A$ and $Q_B$ commuted, then $T$ would be a projection. For sets of finite volume they never commute \cite{AmreinBerthier}. How far $T$ is from a projection is measured by
+\begin{equation}\label{ad:eq:V}
+ \cV(A,B):=\Tr(T-T^2)=\norm{(1-P_A)Q_BP_A}_{\rm HS}^2=\tfrac12\norm{[P_A,Q_B]}_{\rm HS}^2 .
+\end{equation}
+In Section~\ref{sec:fermions} we shall see that $\cV(A,B)$ is the variance of the number of particles in $A$ and that every entropy is at least $\cV(A,B)$. So we only need to bound $\cV(A,B)$ from below.
+\begin{theorem}\label{ad:thm:main}
+For every $d\ge1$ there is a number $c_d>0$ such that for all measurable sets $A,B\subset\R^d$ with $0<\abs A,\abs B<\infty$
+\[
+ \cV(A,B)\ \ge\ c_d\,X^{1-1/d}\log(2+X)\quad\text{if }X\ge1,\qquad \cV(A,B)\ \ge\ \tfrac1{32}X\quad\text{if }X\le1 .
+\]
+For $X\ge16$ one can take $2^{-3(d+1)}\,(512\,d\cdot48^{1/d})^{-1}\log_2X$ in place of $c_d\log(2+X)$.
+\end{theorem}
+The order is optimal: if $A$ and $B$ are balls, then $\cV(A,B)\le C_dX^{1-1/d}\log(2+X)$ for $X\ge1$ (Section~\ref{ad:sec:balls}), and $\cV(A,B)\le X$ for all sets. So the theorem is an isoperimetric inequality for pairs of sets, up to a constant factor: $\cV$ plays the role of the perimeter, and $\abs A\abs B$ the role of the volume. If $A^*$ and $B^*$ are balls with the same volumes as $A$ and $B$, then
+\begin{equation}\tag{$*$}\label{eq:balls}
+ \cV(A,B)\ \ge\ \kappa_d\,\cV(A^*,B^*)
+\end{equation}
+with a number $\kappa_d>0$ that depends only on $d$. The constant in the theorem is not optimized, and it is small: for $d=2$ the simple bound $0.4\,X^{1/2}$ of Remark~\ref{rem:riesz} is better than the explicit one as long as $\log_2X<10^6$.
+
+Only the product $\abs A\abs B$ can enter, since $\cV(MA,M^{-{\rm T}}B)=\cV(A,B)$ for every invertible matrix $M$. The condition that the volumes are finite is necessary. If $A\subset\R$ is invariant under translation by $1$ and $B$ under translation by $2\pi$, then $P_A$ and $Q_B$ commute, because multiplication by a function with period $1$ shifts the momenta only by multiples of $2\pi$.
+
+\subsection*{Idea of the proof}
+For a shift $h$ let $\phi_A(h)=\abs{A\setminus(A+h)}$ be the volume of the part of $A$ that lies outside its shift (Figure~\ref{fig:idea}(a)). The variance is a weighted integral of this function,
+\[
+ \cV(A,B)=(2\pi)^{-2d}\int_{\R^d}\abs{\widehat{\one_B}(h)}^2\,\phi_A(h)\dd h\qquad\text{(Lemma~\ref{ad:lem:formulas})}.
+\]
+So the variance can be small only if $\phi_A$ is small where $\widehat{\one_B}$ is large, and for this $A$ needs many almost-periods, shifts with a small value of $\phi_A$.
+
+How many can there be? If $\phi_A(h)\le\epsilon$ and $\phi_A(h')\le\epsilon$, then $\phi_A(h+h')\le2\epsilon$. Hence the set $S_A(2\epsilon)$ of shifts with $\phi_A\le2\epsilon$ contains all sums of two elements of $S_A(\epsilon)$, and the Brunn--Minkowski inequality says that its volume is at least $2^d$ times the volume of $S_A(\epsilon)$. If we halve the error again and again, the volume shrinks each time by a factor of at least $2^d$ (Figure~\ref{fig:idea}(b)). A ball shows that this is optimal. So up to constants \emph{no set in $\R^d$ has more almost-periods than a ball} (Lemma~\ref{ad:lem:levels}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_almost_periods.pdf}
+\caption{(a)~A region $A$ with a hole and an island, and its shift. The part of $A$ (solid outline) outside $A+h$ (dashed outline) is shaded orange, and its area is $\phi_A(h)$. (b)~The sets of shifts with $\phi_A(h)\le\epsilon$ for the same region and four values of $\epsilon$, one inside the other around the white dot at $h=0$, on a larger scale. Each time $\epsilon$ is halved, the area shrinks by a factor of at least $4$.}
+\label{fig:idea}
+\end{figure}
+
+The same is true for $B$, and the Fourier transform connects the two sets. A function that lives on a set of volume $\sigma$ cannot have its Fourier transform concentrated on a set of volume much less than $1/\sigma$. If we apply this to $\one_A$ and to the almost-periods of $B$, we obtain $\cV(A,B)\ge c\,X^{1-1/d}$, the bound without the logarithm (Proposition~\ref{ad:prop:function} and \eqref{ad:eq:first}).
+
+For the logarithm we look at one scale at a time. For $\epsilon_j=2^{-j-1}\abs A$ we replace $\one_A$ by a cutoff function $s_j$ of the set $S_A(\epsilon_j)$, which is $1$ at $h=0$ and vanishes outside this set. The scale $\epsilon_j$ then contributes to the variance at least about $\epsilon_j$ times the mean value of $\phi_B$ with respect to $\abs{\widehat{s_j}}^2$. The contributions may be added: at a given shift $h$ the scales with $\epsilon_j$ near $\phi_A(h)$ dominate, and all scales together count at most $4\phi_A(h)$. From one scale to the next $\epsilon_j$ is halved, and the volume of $S_A(\epsilon_j)$ shrinks by a factor of at least $2^d$. So $\widehat{s_j}$ must spread at least twice as far, and our lower bound for the mean value of $\phi_B$ is doubled. The two factors cancel, and each scale contributes about $X^{1-1/d}$. About $\frac1{2d}\log_2X$ scales can be used, and this gives the logarithm. A scale contributes less if the volume of the almost-periods drops there by much more than the factor $2^d$. If this happens too often, then $A$ has so few almost-periods left that the last scale alone gives more than we need.
+
+\subsection{Free fermions}\label{sec:fermions}
+The ground state of a free Fermi gas in $\R^d$ with dispersion relation $\varepsilon(p)$ and chemical potential $\mu$ is the quasi-free state with one-particle density matrix $Q_B$, where $B=\{p:\varepsilon(p)<\mu\}$ is the Fermi sea. Other measurable sets $B$ belong to excited states, and we call every set of occupied momenta a Fermi sea. The number $\mathcal N_A$ of particles in a region $A$ has mean $X$ and variance $\cV(A,B)$. The restriction of the state to $A$ is quasi-free with the density matrix $T$. Its von Neumann and R\'enyi entropies are
+\[
+ \mathsf S_\alpha(A,B)=\Tr h_\alpha(T),\qquad h_\alpha(t)=\frac{\log(t^\alpha+(1-t)^\alpha)}{1-\alpha},\qquad h_1(t)=-t\log t-(1-t)\log(1-t),
+\]
+for $0<\alpha\le\infty$, with $h_\infty(t)=-\log\max(t,1-t)$ and $h_\alpha(0)=h_\alpha(1)=0$ (with $\mathsf S_\alpha(A,B)=\infty$ if $h_\alpha(T)$ is not trace-class). Since $h_\alpha$ decreases in $\alpha$ and $h_\infty(t)\ge\min(t,1-t)\ge t(1-t)$, and since $h_1(t)\ge4\log2\;t(1-t)$, we have
+\begin{equation}\label{ad:eq:entropy}
+ \mathsf S_\alpha(A,B)\ge\cV(A,B)\quad(0<\alpha\le\infty),\qquad \mathsf S_1(A,B)\ge4\log2\;\cV(A,B) .
+\end{equation}
+The bound for $\alpha=1$ is due to Klich \cite[Eq.~(1)]{Klich}, and Fannes, Haegeman and Mosonyi \cite{FHM} had used $\Tr(T-T^2)$ in the same way for spin chains.
+\begin{corollary}\label{ad:cor:fermions}
+For every measurable region $A\subset\R^d$ and every measurable Fermi sea $B\subset\R^d$, both of finite volume, with a mean number $X\ge1$ of particles in $A$, the variance of the number of particles in $A$ and all entropies $\mathsf S_\alpha(A,B)$ are at least $c_d\,X^{1-1/d}\log(2+X)$.
+\end{corollary}
+For a ball $A$ of radius $R$ and a Fermi ball of radius $k_{\rm F}$ this is the known order $(k_{\rm F}R)^{d-1}\log(k_{\rm F}R)$, the area of the surface times a logarithm. For the entropies with $\alpha<\infty$ this follows from \eqref{ad:eq:widom} below if $X$ is large, and for bounded $X$ from the fast decay of the eigenvalues of $T$. The constant depends on $\alpha$. \emph{No other region and no other Fermi sea with the same mean number of particles can have an entanglement that is smaller by more than a constant factor depending only on $d$ and $\alpha$.} We compare with the ball of the same volume, not with the area of $\partial A$. For a long tube $A$ whose width is of the order $k_{\rm F}^{-1}$, for example, the entropy is of the order of the area.
+
+Costin and Lebowitz \cite{CostinLebowitz} and Soshnikov \cite{Soshnikov02} proved that the number of particles in a region is asymptotically Gaussian, \emph{if its variance goes to infinity.} Theorem~\ref{ad:thm:main} says that this condition is fulfilled whenever $X\to\infty$.
+\begin{corollary}[Central limit theorem for every region]\label{ad:cor:clt}
+Let $\Phi$ be the distribution function of the standard normal distribution. For all $A,B\subset\R^d$ as in Theorem~\ref{ad:thm:main}, $d\ge1$, with $X\ge1$,
+\[
+ \sup_{x\in\R}\bigg|\,\mathrm{Prob}\Big(\frac{\mathcal N_A-X}{\cV(A,B)^{1/2}}\le x\Big)-\Phi(x)\bigg|\ \le\ \frac6{\cV(A,B)^{1/2}}\ \le\ \frac{C_d}{\big(X^{1-1/d}\log(2+X)\big)^{1/2}} .
+\]
+\end{corollary}
+So for every sequence of regions and Fermi seas with $X\to\infty$ the normalized number of particles converges to a normal distribution. By Theorem~\ref{ad:thm:lattice}(a) below the same holds on the lattice if $(2\pi)^{-d}\abs A\min(\abs B,(2\pi)^d-\abs B)\to\infty$ (that is, if the mean numbers of particles and of holes in $A$ both go to infinity) and $\mathcal N_A$ is centered by $\Tr T$.
+
+\subsection{Determinantal point processes}
+Theorem~\ref{ad:thm:main} extends to all quasi-free states that are invariant under translations and conserve the number of particles, for example to the free Fermi gas at every temperature.
+\begin{corollary}\label{ad:cor:dpp}
+Let $A\subset\R^d$ be measurable with $0<\abs A<\infty$, and let $0\le b(p)\le1$ be a measurable function on $\R^d$ with $0<\int b<\infty$. Let $T=P_A\,b(-i\nabla)\,P_A$ and $X=\Tr T=(2\pi)^{-d}\abs A\int b(p)\dd p$. If $X\ge1$, then
+\[
+ \Tr(T-T^2)\ \ge\ c_d'\,X^{1-1/d}\log(2+X) ,
+\]
+where $c_d'>0$ depends only on $d$.
+\end{corollary}
+In the language of probability $b$ describes the determinantal point process with kernel $K(x-y)$, $K(x)=(2\pi)^{-d}\int b(p)e^{ip\cdot x}\dd p$, and every Hermitian kernel of the form $K(x-y)$ with $K$ continuous that defines such a process arises in this way \cite{Soshnikov00}. The left side is the variance of the number of points in $A$. So for all these processes the number of points in every set $A$ has at least a variance of the order $X^{1-1/d}\log X$. In particular none of them is hyperuniform of class I, which means fluctuations of the order of the surface, in the classification of Torquato \cite{Torquato}. The Ginibre process is of class I, but its kernel is not of the form $K(x-y)$.
+
+\subsection{The lattice}\label{sec:lattice}
+Let now $A\subset\Z^d$ be finite and not empty, $\abs A$ the number of its points, and let $B$ be a measurable subset of the torus $\mathbb T^d=(\R/2\pi\Z)^d$ with $0<\abs B<(2\pi)^d$. $Q_B$ acts in $\ell^2(\Z^d)$, and $T$ and $\cV(A,B)$ are defined as before. There is a symmetry between particles and holes, $\cV(A,B)=\cV(A,\mathbb T^d\setminus B)$. So we define
+\[
+ X:=(2\pi)^{-d}\abs A\,\min\big(\abs B,\ (2\pi)^d-\abs B\big) .
+\]
+On the lattice $X$ counts particles or holes, whichever are fewer. There is one more difference from $\R^d$. If only the first component of the momentum is restricted, for example if $B=\{p:0<p_1<\pi\}$, then the chains in the direction $e_1$ are not correlated with each other, and each of them is a free Fermi gas in one dimension. So a bound for all pairs can only be logarithmic, and a stronger one needs a condition on $B$.
+\begin{theorem}\label{ad:thm:lattice}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item There is a number $c>0$, which does not depend on $d$, such that for all $A$ and $B$ as above $\cV(A,B)\ge c\,\log(2+X)$ if $X\ge1$, and $\cV(A,B)\ge\frac1{32}X$ if $X\le1$.
+\item Let $B$ be invariant, up to null sets, under only finitely many translations of $\mathbb T^d$. Then there is a number $c_B>0$ such that for every finite set $A\subset\Z^d$, $A\ne\emptyset$,
+\[
+ \cV(A,B)\ \ge\ c_B\,\abs A^{1-1/d}\log(2+\abs A) .
+\]
+\item If $p=0$ is the only translation that leaves $B$ invariant, then also $\cV(A,B)\ge c_B\,\abs{\partial A}$, where $\partial A$ is the set of the bonds between nearest neighbors that leave $A$.
+\end{enumerate}
+\end{theorem}
+Part (c) compares a region with its own surface: for these Fermi seas no finite region has a variance far below the number of its boundary bonds. Part (a) cannot be improved for all pairs. If $A$ is a segment of $n$ points in the direction $e_1$ and $B=\{p:0<p_1<\pi\}$, then $\cV(A,B)$ is of the order $\log n$ for every $d$. This example also shows that the condition in (b) cannot be omitted for $d\ge2$. The Fermi seas that do not satisfy it are invariant under a subgroup of the torus with a positive dimension. In such a state the lattice consists of sublattices of a smaller dimension $r$, like chains or layers, that are not correlated with each other, and the bound in (b) holds with $r$ in place of $d$ (Remark~\ref{rem:rank}). 
+
+For all other Fermi seas the variance and all entropies of every finite region are at least of the order $\abs A^{1-1/d}\log\abs A$, the order that the variance has for a cube if the Fermi surface is regular \cite[Theorem~1]{FZ2}, \cite[Theorem~2.2]{Mayeli}. If the Fermi surface is irregular, the entropy of a cube can grow faster \cite{FZ2}. If we approximate $\{p:0<p_1<\pi\}$ in measure by sets with the same volume that are invariant under no translation except $p=0$, we see that for $d\ge2$ the number $c_B$ cannot depend only on $d$ and $\abs B$, because $\cV(A,\cdot)$ is continuous for fixed $A$. The inequalities \eqref{ad:eq:entropy} hold on the lattice too.
+
+\subsection{The sharp constant for fixed sets}
+For fixed sets with regular boundaries we can find the best constant. Let $A$ and $B$ be bounded Lipschitz domains in $\R^d$, $d\ge2$, let $\partial A$ be piecewise $C^1$, and $\partial B$ piecewise $C^3$, in the sense of \cite{Sobolev15}. With the outward unit normal vectors $\nu_A$, $\nu_B$ let
+\begin{equation}\label{ad:eq:J}
+ J(A,B)=\int_{\partial A}\int_{\partial B}\abs{\nu_A(x)\cdot\nu_B(p)}\dd\mathcal H^{d-1}(p)\dd\mathcal H^{d-1}(x) .
+\end{equation}
+By Widom's formula \cite{Widom82}, proved by Sobolev \cite{Sobolev13,Sobolev15}, and by Leschke, Sobolev and Spitzer \cite{LSS} for the entropies, we have as $t\to\infty$, for $0<\alpha<\infty$,
+\begin{equation}\label{ad:eq:widom}
+ \cV(tA,B)=\frac{1+o(1)}{(2\pi)^{d+1}}\,J(A,B)\,t^{d-1}\log t,\qquad \mathsf S_\alpha(tA,B)=\frac{1+\alpha+o(1)}{24\,\alpha\,(2\pi)^{d-1}}\,J(A,B)\,t^{d-1}\log t .
+\end{equation}
+(For $d=1$ and finite unions of bounded intervals the same formulas hold with $J(A,B)=\abs{\partial A}\abs{\partial B}$ \cite{LandauWidom,LSS}.) Let $\omega_d$ be the volume of the unit ball in $\R^d$.
+\begin{theorem}\label{ad:thm:sharp}
+For $A$ and $B$ as above, $d\ge2$, we have
+\begin{equation}\label{ad:eq:Jbound}
+ J(A,B)\ \ge\ 2d\,\omega_{d-1}\,\omega_d^{\frac2d-1}\,(\abs A\abs B)^{1-1/d},
+\end{equation}
+with equality for two balls. So with $X=(2\pi)^{-d}\abs{tA}\abs B$, as $t\to\infty$,
+\[
+ \cV(tA,B)\ \ge\ \Big(\frac{\omega_{d-1}\,\omega_d^{2/d-1}}{2\pi^2}-o(1)\Big)X^{1-1/d}\log X,
+\]
+and $\mathsf S_\alpha(tA,B)$ is at least $\frac{(1+\alpha)\pi^2}{6\alpha}$ times the same expression.
+\end{theorem}
+Among all these regions and Fermi seas with the same mean number of particles the two balls have the smallest leading term of the variance and of every entropy $\mathsf S_\alpha$ with $0<\alpha<\infty$. The theorem follows quickly from known results, but one of them is very recent. For $d\ge3$ we use the lower bound for the volume of the projection body that Petty conjectured in 1971. His well-known projection inequality is a different theorem, for the polar of the projection body. The lower bound was proved in 2026, for $d=3$ in \cite{CFLXX} and for $d\ge4$ in \cite{OpenAIPetty}. For convex sets \eqref{ad:eq:Jbound} is equivalent to Petty's conjecture, as Lutwak showed \cite{Lutwak}, so the conjecture cannot be avoided here. For $d\ge3$ there is equality in \eqref{ad:eq:Jbound} only if $A$ and $B$ are ellipsoids and each is a multiple of the polar of the other, up to translations and null sets (Appendix~\ref{app:sharp}). For $d=2$ the inequality is classical, and there are other cases of equality. For example, two parallel squares have the same leading term as two discs. With small changes in the proof the inequality \eqref{ad:eq:Jbound} holds for all sets of finite volume and finite perimeter, with the reduced boundaries in \eqref{ad:eq:J}, and so does the bound for the variance, by \cite[Chapter~3, Theorem~1.1]{DamLarsen}. 
+
+For sets without regular boundaries the best constant is not known. But if one of the two sets is a ball, for example for a round Fermi sea, then a ball is the best choice for the other one, up to an explicit factor that is close to $1$ for large $X$.
+\begin{theorem}\label{thm:oneball}
+Let $B\subset\R^d$, $d\ge1$, be a ball, let $A\subset\R^d$ be measurable with $0<\abs A<\infty$, and let $A^*$ be a ball with the same volume. Then
+\[
+ \cV(A,B)\ \ge\ \big(\theta_d-\delta_d(X)\big)\,\cV(A^*,B),\qquad \theta_d=\Big(\frac1\pi\int_0^\pi(2\cos^2t)^{\frac d{d+1}}\dd t\Big)^{\frac{d+1}d},
+\]
+where $\delta_d(X)$ depends only on $d$ and $X$ and tends to zero as $X\to\infty$. We have $\theta_1=8/\pi^2=0.81\ldots$, $\theta_2=0.88\ldots$ and $\theta_3=0.91\ldots$ If $X$ is smaller than a positive number that depends only on $d$, then $\cV(A,B)\ge\cV(A^*,B)$. The same is true if $A$ is a ball and $B$ is arbitrary, with $B^*$ in place of $A^*$.
+\end{theorem}
+The number $\theta_d$ is the power mean of $2\cos^2t$ with the exponent $\frac d{d+1}$, so it increases with $d$ and tends to $1$ as $d\to\infty$.
+
+For time-frequency localization operators with a Gaussian window the kernel is a decreasing function of the distance, and Riesz's rearrangement inequality shows directly that the Hilbert--Schmidt norm is largest for balls \cite[Proposition~3.4]{NicolaRiccardi}, see also \cite[Section~7]{GarciaOrtega} for polynomials on the sphere. The trace depends only on the volume, so balls also minimize $\Tr(T-T^2)$ there. Here the function $\abs{\widehat{\one_B}}^2$ of a ball oscillates like $\cos^2$, its decreasing rearrangement does not, and the same argument loses the factor $\theta_d$.
+
+\subsection{Relation to other work}
+\emph{Free fermions.} Table~\ref{tab:known} shows the earlier lower bounds beside ours. For two intervals $\cV$ is $\pi^{-2}\log X+O(1)$. The leading term is in \cite{LandauWidom}, and the error follows from \eqref{ad:eq:Vformula}. In dimension $d\ge2$ the logarithm was found by Wolf \cite{Wolf} for cubes in the lattice and by Gioev and Klich \cite{GioevKlich}. Farkas and Zimbor\'as proved it for \emph{every} measurable set $B\subset\mathbb T^d$ with $0<\abs B<(2\pi)^d$ if $A$ is a cube, in \cite{FZ1} for $d=1$ and in \cite{FZ2} for all $d$. Like us they use the subadditivity of $\abs{B\setminus(B+p)}$ in $p$, and we borrow their linear lower bound for it. So for cubes a bound without regularity of $B$ is known, and Theorem~\ref{ad:thm:lattice}(b) extends it to all finite regions, if $B$ satisfies the condition.
+
+For fixed sets that are dilated the leading term is known. The formula \eqref{ad:eq:widom} for $\cV$ is a case of Widom's conjecture \cite{Widom82}. It was proved in \cite{HLS} for smooth sets, in \cite{Sobolev13,Sobolev15} for piecewise smooth sets and more general functions of $T$, and recently for all sets of finite perimeter \cite[Chapter~3]{DamLarsen}. For the entropies it was derived from the conjecture in \cite{GioevKlich} for $\alpha=1$ and in \cite{HLS} for general $\alpha$, and it was proved in \cite{LSS}. If the volumes of $A\setminus(A+h)$ and $B\setminus(B+h)$ behave like a power of $\abs h$, as they do for some fractal sets, there are two-sided bounds in \cite{Gioev,GioevKlich}.
+
+In all these results the region is a cube, a region nested between two cubes of comparable size \cite{Wolf}, or a fixed set that is dilated, and for $d\ge2$ the constants depend on $B$. Theorem~\ref{ad:thm:main} holds for each pair, and the constant does not depend on the sets. On the line Soshnikov remarked without proof that $\pi^{-2}\log L$ is the slowest possible growth of the variance in an interval of length $L$ among all Fermi seas whose infimum and supremum are points of density \cite[Section~3]{Soshnikov00}. We do not know of an earlier lower bound that holds for all regions $A$, or, for $d\ge2$, of one with a constant that does not depend on the sets.
+
+\emph{Fourier concentration operators.} The eigenvalues of $T$ that are neither close to one nor close to zero form the ``plunge region''. Upper bounds for their number and for $\cV$ have attracted much interest \cite{AHIM,KDL,MRS,Mayeli}. They depend on the regularity of the boundaries. Theorem~\ref{ad:thm:main} is a lower bound, and it needs no regularity. It is a statement on $\sum\lambda_k(1-\lambda_k)$, where $\lambda_k$ are the eigenvalues of $T$, and not on the number of eigenvalues in an interval $(\epsilon,1-\epsilon)$: if $A$ consists of many small pieces that are far from each other, then $\sum\lambda_k(1-\lambda_k)$ is large, but all $\lambda_k$ may be small. For the largest eigenvalue the best sets are known in one dimension. Donoho and Stark conjectured that among all sets $A$ of a given length and for an interval $B$ it is largest if $A$ is an interval. They proved this for $X\le0.8$ \cite{DonohoStark}, and Abreu and Speckbacher proved it for all $X$ \cite{AbreuSpeckbacher}.
+
+\section{Sets of almost-periods}\label{ad:sec:levels}
+By Lemma~\ref{ad:lem:formulas} below, $\cV(A,B)$ is a weighted integral of the volumes $\abs{A\setminus(A+h)}$ over the shifts $h$. So we first ask how many shifts can leave a set nearly unchanged. We treat $\R^d$ and $\Z^d$ together. Let $G$ be one of these groups, and $\widehat G=\R^d$ or $\mathbb T^d$ the group of the momenta. $\abs{\,\cdot\,}$ is the Lebesgue measure in $\R^d$ and in $\mathbb T^d$, so $\abs{\mathbb T^d}=(2\pi)^d$, and the number of points in $\Z^d$. Let
+\[
+ D=d\quad\text{for }G=\R^d,\qquad D=1\quad\text{for }G=\Z^d .
+\]
+The reason for $D=1$ is that a subset $S$ of $\Z^d$ can lie on a line, and then $S+S$ may have only about twice as many points as $S$. For a measurable subset $E$ of $G$ or $\widehat G$ with $0<\abs E<\infty$ let
+\[
+ \phi_E(h)=\abs{E\setminus(E+h)}=\tfrac12\int\abs{\one_E(x)-\one_E(x-h)}\dd x,\qquad S_E(\epsilon)=\{h:\phi_E(h)\le\epsilon\} .
+\]
+The function $\phi_E$ is continuous, even, and $\phi_E(0)=0$. By the triangle inequality it is \emph{subadditive}, $\phi_E(h+h')\le\phi_E(h)+\phi_E(h')$. In $\R^d$ and $\Z^d$ it converges to $\abs E$ as $\abs h\to\infty$, so the closed sets $S_E(\epsilon)$ are compact for $\epsilon<\abs E$. We think of the elements of $S_E(\epsilon)$ as almost-periods of $E$.
+\begin{lemma}\label{ad:lem:levels}
+We have $\abs{S_E(\frac12\abs E)}\le2\abs E$. For $j=0,1,2,\dots$
+\begin{align*}
+ \abs{S_E(2^{-j-1}\abs E)}&\le2^{1-dj}\abs E&&\text{for }E\subset\R^d,\\
+ \abs{S_E(2^{-j-1}\abs E)}&\le2^{1-j}\abs E&&\text{for }E\subset\mathbb T^d,\ \abs E\le\tfrac12(2\pi)^d,\\
+ \abs{S_E(2^{-j-1}\abs E)}&\le1+2^{1-j}\abs E&&\text{for }E\subset\Z^d .
+\end{align*}
+\end{lemma}
+\begin{proof}
+We have $\int(\abs E-\phi_E(h))\dd h=\int\abs{E\cap(E+h)}\dd h=\abs E^2$, and the integrand is not negative, and at least $\frac12\abs E$ on $S_E(\frac12\abs E)$. This is the first claim. Let $\epsilon\le\frac12\abs E$ and $S=S_E(\frac\epsilon2)$. By subadditivity $S+S\subset S_E(\epsilon)$. In $\R^d$ the inequality of Brunn and Minkowski \cite{Gardner} says $\abs{S+S}\ge2^d\abs S$. In $\Z^d$ we have $\abs{S+S}\ge2\abs S-1$, because we can order $\Z^d$ lexicographically, and for $x_1<\dots<x_m$ the sums $x_1+x_1<x_1+x_2<x_2+x_2<x_2+x_3<\dots<x_m+x_m$ are different. So $\abs S-1\le\frac12(\abs{S_E(\epsilon)}-1)$. In the torus $\abs{S+S}\ge\min(2\abs S,(2\pi)^d)$ by Macbeath \cite{Macbeath}, see also Kneser \cite{Kneser}. If here $\abs{S+S}=(2\pi)^d$, then the closed set $S+S$ is the whole torus. So $\phi_E\le\epsilon\le\frac12\abs E$ everywhere, and
+\[
+ \abs E^2=\int_{\mathbb T^d}(\abs E-\phi_E(h))\dd h\ge\tfrac12\abs E\,(2\pi)^d\ge\abs E^2 .
+\]
+Then $\phi_E=\frac12\abs E$ almost everywhere, which is impossible, since $\phi_E$ is continuous and $\phi_E(0)=0$. So $\abs{S_E(\epsilon)}\ge2\abs S$. The claims follow by induction over $j$.
+\end{proof}
+\emph{So up to constants no set in $\R^d$ has more almost-periods than a ball.} For the ball $\phi_E(h)$ is of the order $\abs h\,\abs E^{1-1/d}$ for $\abs h\le\abs E^{1/d}$, and $\abs{S_E(\epsilon)}$ is of the order $\epsilon^d\abs E^{1-d}$.
+
+\section{The basic formulas, and a bound without the logarithm}
+For $s\in L^2(G)$ let $\widehat s(p)=\int_Gs(x)e^{-ip\cdot x}\dd x$, and for $B\subset\widehat G$ with $\abs B<\infty$ let $\widehat{\one_B}(h)=\int_Be^{-ip\cdot h}\dd p$ for $h\in G$. Then $\int_{\widehat G}\abs{\widehat s}^2=(2\pi)^d\norm s^2$ and $\int_G\abs{\widehat{\one_B}}^2=(2\pi)^d\abs B$.
+\begin{lemma}\label{ad:lem:formulas}
+For $A\subset G$, $B\subset\widehat G$ with $0<\abs A,\abs B<\infty$, and for real $s\in L^2(G)$,
+\begin{align}
+ (2\pi)^{2d}\,\cV(A,B)&=\int_G\abs{\widehat{\one_B}(h)}^2\,\phi_A(h)\dd h ,\label{ad:eq:Vformula}\\
+ \int_G\abs{\widehat{\one_B}(h)}^2\,\norm{s-s(\cdot-h)}^2\dd h&=2\int_{\widehat G}\abs{\widehat s(p)}^2\,\phi_B(p)\dd p .\label{ad:eq:sformula}
+\end{align}
+\end{lemma}
+\begin{proof}
+The kernel of $Q_B$ is $(2\pi)^{-d}\widehat{\one_B}(y-x)$. So
+\[
+ \norm{(1-P_A)Q_BP_A}_{\rm HS}^2=(2\pi)^{-2d}\int_A\dd y\int_{G\setminus A}\dd x\,\abs{\widehat{\one_B}(y-x)}^2 ,
+\]
+and with $h=y-x$ this is \eqref{ad:eq:Vformula}. For \eqref{ad:eq:sformula} we use $\norm{s-s(\cdot-h)}^2=(2\pi)^{-d}\int\abs{\widehat s(p)}^2(2-2\cos p\cdot h)\dd p$ and
+\[
+ \int_G\abs{\widehat{\one_B}(h)}^2(2-2\cos p\cdot h)\dd h=(2\pi)^d\big(2\abs B-2\abs{B\cap(B+p)}\big)=2(2\pi)^d\phi_B(p).\qedhere
+\]
+\end{proof}
+From now on we assume for $G=\Z^d$ that $\abs B\le\frac12(2\pi)^d$. This is allowed, because $(1-P_A)Q_BP_A=-(1-P_A)(1-Q_B)P_A$. So in both cases $X=(2\pi)^{-d}\abs A\abs B$.
+The next proposition is a form of the uncertainty principle. The number $m$ measures the volume on which the function $s$ lives. If $m$ is small, then $\widehat s$ cannot be concentrated on the few almost-periods of $B$.
+\begin{proposition}\label{ad:prop:function}
+Let $s\in L^1(G)\cap L^2(G)$ be real, $s\ne0$, and $m=\norm s_1^2/\norm s_2^2$. Then
+\[
+ \int_{\widehat G}\abs{\widehat s(p)}^2\phi_B(p)\dd p\ \ge\ \frac{(2\pi)^d}8\,\abs B\,\norm s_2^2\,\min\big(2,\,r^{1/D}\big),\qquad r=\frac{(2\pi)^d}{4\,m\,\abs B} .
+\]
+\end{proposition}
+\begin{proof}
+For $0<\epsilon\le\frac12\abs B$ we choose $j\ge0$ with $2^{-j-2}\abs B<\epsilon\le2^{-j-1}\abs B$. By Lemma~\ref{ad:lem:levels} for $B\subset\widehat G$ we have $\abs{S_B(\epsilon)}\le2^{1-Dj}\abs B\le2\abs B(4\epsilon/\abs B)^D$. Since $\abs{\widehat s}\le\norm s_1$,
+\[
+ \int_{S_B(\epsilon)}\abs{\widehat s}^2\le2\,\norm s_1^2\,\abs B\,\Big(\frac{4\epsilon}{\abs B}\Big)^D .
+\]
+For $\epsilon=\frac14\abs B\min(2,r^{1/D})$ this is at most $\frac12(2\pi)^d\norm s_2^2$, one half of $\int\abs{\widehat s}^2$. On the complement of $S_B(\epsilon)$ we have $\phi_B>\epsilon$. So the integral is at least $\frac12(2\pi)^d\norm s_2^2\,\epsilon$.
+\end{proof}
+For $s=\one_A$ we have $m=\abs A$, $r=(4X)^{-1}$, and $\norm{s-s(\cdot-h)}^2=2\phi_A(h)$. So \eqref{ad:eq:Vformula} and \eqref{ad:eq:sformula} give
+\begin{equation}\label{ad:eq:first}
+ \cV(A,B)\ \ge\ \min\Big(\frac X4,\ \frac{X^{1-1/D}}{8\cdot4^{1/D}}\Big) .
+\end{equation}
+\emph{In $\R^d$ this gives the surface-order power $X^{1-1/d}$ from below for all pairs of sets.} For $X\le1$ it is at least $\frac1{32}X$.
+
+\begin{remark}[A better constant without the logarithm]\label{rem:riesz}
+In $\R^d$ rearrangement gives a bound of the same order as \eqref{ad:eq:first} with a better constant. Let $u=(2\pi)^{-2d}\abs{\widehat{\one_B}}^2$. Then $0\le u\le(2\pi)^{-2d}\abs B^2$ and $\int u=(2\pi)^{-d}\abs B$. Among all functions with these two properties $\int u\,\phi_A$ is smallest if $u$ has its largest value on a set $F$ with $\abs F=(2\pi)^d/\abs B=\abs A/X$ on which $\phi_A$ is smallest, and vanishes elsewhere \cite[Theorem~1.14]{LiebLoss}. Let $A^*$ and $F^*$ be the balls with center $0$ and the same volumes. By Riesz's rearrangement inequality \cite[Theorem~3.7]{LiebLoss} the integral of $\abs{A\cap(A+h)}$ over $h\in F$ is at most the integral of $\abs{A^*\cap(A^*+h)}$ over $h\in F^*$. So
+\[
+ \cV(A,B)\ \ge\ (2\pi)^{-2d}\abs B^2\int_{F^*}\phi_{A^*}(h)\dd h .
+\]
+For $d=2$ and $X\ge1$ the right side is at least $0.4\,X^{1/2}$. Indeed, let $R$ be the radius of $A^*$. As a function of $\abs h\le2R$ the function $\phi_{A^*}$ is concave, and it has the value $(\frac\pi3+\frac{\sqrt3}2)R^2$ at $\abs h=R$. So $\phi_{A^*}(h)\ge1.91\,R\abs h$ for $\abs h\le R$, and the radius of $F^*$ is $RX^{-1/2}\le R$. This remark does not give the logarithm.
+\end{remark}
+
+\section{The logarithm}\label{ad:sec:log}
+We prove Theorem~\ref{ad:thm:main} and Theorem~\ref{ad:thm:lattice}(a). One scale gives $X^{1-1/D}$, as in the last section, and the contributions of about $\frac1{2D}\log_2X$ scales add up. If the almost-periods of $A$ disappear too fast from scale to scale, then the last scale alone is enough. For $1\le X\le16$ both theorems follow from \eqref{ad:eq:first}. Let $X\ge16$. For $j=0,1,2,\dots$ let
+\[
+ \epsilon_j=2^{-j-1}\abs A,\qquad\sigma_j=\abs{S_A(\epsilon_j)},\qquad a_j=\frac{\sigma_j}{\sigma_{j+1}}\ge1,\qquad s_j(x)=\Big(1-\frac{\phi_A(x)}{\epsilon_j}\Big)_+ .
+\]
+The numbers $\sigma_j$ are positive, because $S_A(\epsilon_j)$ contains a neighborhood of zero. In the last section we used the function $s=\one_A$. Now $s_j$ takes its place, a cutoff of the set of almost-periods of $A$ at scale $\epsilon_j$. The ratio $a_j$ says how fast the almost-periods disappear from one scale to the next, and the product of these ratios is $\sigma_0/\sigma_N$.
+
+We use only $j\le N$ with
+\[
+ N=\Big\lceil\frac{\log_2X}{2D}\Big\rceil .
+\]
+With the factor $2$ in the denominator the last scale $\epsilon_N$ is still large enough for the second case below.
+
+\emph{One scale.} The function $s_j$ vanishes outside of $S_A(\epsilon_j)$, $0\le s_j\le1$, and $s_j\ge\frac12$ on $S_A(\epsilon_{j+1})$. So
+\begin{equation}\label{ad:eq:sj}
+ \norm{s_j}_1\le\sigma_j,\qquad\norm{s_j}_2^2\ge\tfrac14\sigma_{j+1}=\frac{\sigma_j}{4a_j},\qquad m_j=\frac{\norm{s_j}_1^2}{\norm{s_j}_2^2}\le4\,\sigma_ja_j .
+\end{equation}
+Since $\phi_A$ is subadditive and even, $\abs{\phi_A(x)-\phi_A(x-h)}\le\phi_A(h)$. So $\abs{s_j(x)-s_j(x-h)}\le\min(1,\phi_A(h)/\epsilon_j)$, and the left side vanishes outside of a set with volume at most $2\sigma_j$. Hence
+\begin{equation}\label{ad:eq:lip}
+ \norm{s_j-s_j(\cdot-h)}_2^2\le2\,\sigma_j\min\Big(1,\frac{\phi_A(h)^2}{\epsilon_j^2}\Big) .
+\end{equation}
+Let $I_j=\int_G\abs{\widehat{\one_B}(h)}^2\min\big(\epsilon_j,\phi_A(h)^2/\epsilon_j\big)\dd h$. These integrals divide the variance among the scales, because for each shift $h$ the sum of the minima over $j$ is at most $4\phi_A(h)$, as we show below. By \eqref{ad:eq:lip}, \eqref{ad:eq:sformula}, Proposition~\ref{ad:prop:function} and \eqref{ad:eq:sj}
+\[
+ I_j\ \ge\ \frac{\epsilon_j}{\sigma_j}\int_{\widehat G}\abs{\widehat s_j}^2\phi_B\ \ge\ \frac{(2\pi)^d\,\epsilon_j\abs B}{32\,a_j}\,\min\big(2,r_j^{1/D}\big),\qquad r_j=\frac{(2\pi)^d}{4\,m_j\abs B} .
+\]
+Let $j<N$. Then $2^j\le X^{1/(2D)}$. By Lemma~\ref{ad:lem:levels} $\sigma_j\le3\cdot2^{-Dj}\abs A$; for $G=\Z^d$ we use here $2^j\le X\le\frac12\abs A$. So with \eqref{ad:eq:sj}
+\[
+ r_j\ge\frac{(2\pi)^d\,2^{Dj}}{48\,a_j\abs A\abs B}=\frac{2^{Dj}}{48\,a_jX} .
+\]
+The right side is at most $1$, so $\min(2,r_j^{1/D})\ge2^j(48\,a_jX)^{-1/D}$. The factor $2^j$ cancels the one in $\epsilon_j$, and with $(2\pi)^d\abs A\abs B=(2\pi)^{2d}X$
+\begin{equation}\label{ad:eq:Ij}
+ I_j\ \ge\ \frac{(2\pi)^{2d}}{64\cdot48^{1/D}}\,X^{1-1/D}\,a_j^{-(1+1/D)}\qquad(0\le j<N) .
+\end{equation}
+\emph{Every scale at which the number of the almost-periods does not change too much gives a contribution of the same size.}
+
+\emph{The sum over the scales.} For every number $\phi>0$ we have $\sum_{j\ge0}\min(\epsilon_j,\phi^2/\epsilon_j)\le4\phi$, because the $\epsilon_j$ with $\epsilon_j\le\phi$ have a sum of at most $2\phi$, and the numbers $\phi^2/\epsilon_j$ with $\epsilon_j>\phi$ too. So $\sum_jI_j\le4(2\pi)^{2d}\cV(A,B)$ by \eqref{ad:eq:Vformula}. With \eqref{ad:eq:Ij} and the inequality between the arithmetic and the geometric mean
+\begin{equation}\label{ad:eq:sum}
+ \cV(A,B)\ \ge\ \frac{X^{1-1/D}}{256\cdot48^{1/D}}\sum_{j<N}a_j^{-(1+1/D)}\ \ge\ \frac{X^{1-1/D}}{256\cdot48^{1/D}}\,N\Big(\frac{\sigma_N}{\sigma_0}\Big)^{(1+1/D)/N} .
+\end{equation}
+
+For a ball in $\R^d$ the quotient $\sigma_N/\sigma_0$ is of the order $2^{-DN}$. We compare it with the much smaller number $2^{-3DN}$.
+
+\emph{First case:} $\sigma_N\ge2^{-3DN}\sigma_0$. Then the last factor in \eqref{ad:eq:sum} is at least $2^{-3(D+1)}$, and $N\ge\frac{\log_2X}{2D}$. This gives the bound with the constant in Theorem~\ref{ad:thm:main}.
+
+\emph{Second case:} $\sigma_N<2^{-3DN}\sigma_0$. Since $2^{DN}\ge X^{1/2}$ and $\sigma_0\le2\abs A$, we have $\sigma_N\le2X^{-3/2}\abs A$. So $A$ has very few almost-periods, and already the scale $\epsilon_N$ is enough: from $\abs{\widehat{\one_B}}\le\abs B$ we get
+\[
+ \int_{S_A(\epsilon_N)}\abs{\widehat{\one_B}(h)}^2\dd h\le\abs B^2\sigma_N\le2X^{-3/2}\abs A\abs B^2=2X^{-1/2}(2\pi)^d\abs B\le\tfrac12(2\pi)^d\abs B .
+\]
+This is at most one half of the integral over $G$. Outside of $S_A(\epsilon_N)$ we have $\phi_A>\epsilon_N$. So \eqref{ad:eq:Vformula} gives, with $2^N\le2X^{1/(2D)}$,
+\[
+ \cV(A,B)\ge(2\pi)^{-d}\,\tfrac12\abs B\,\epsilon_N=2^{-N-2}X\ge\tfrac18X^{1-1/(2D)}\ge\frac{X^{1-1/D}}{32D}\log_2X ,
+\]
+where we used $X^{1/(2D)}\ge\frac{\log2}{2D}\log_2X\ge\frac{\log_2X}{4D}$. This is more than in the first case. \qed
+
+\section{The central limit theorem, and general quasi-free states}
+\emph{Corollary~\ref{ad:cor:clt}.} Let $\lambda_k$ be the eigenvalues of $T$ that are not zero. The number $\mathcal N_A$ has the same distribution as $\sum_k\xi_k$ with independent variables $\xi_k$ that are $1$ with the probability $\lambda_k$ and $0$ otherwise \cite[Theorem~7]{HKPV}. So the variance is $\sum_k\lambda_k(1-\lambda_k)=\cV(A,B)$, and
+\[
+ \sum_k\mathbb E\abs{\xi_k-\lambda_k}^3=\sum_k\lambda_k(1-\lambda_k)\big(\lambda_k^2+(1-\lambda_k)^2\big)\le\cV(A,B) .
+\]
+The theorem of Berry and Esseen for independent variables with different distributions \cite[Section~XVI.5]{Feller} gives the first bound, first for finite sums and then in the limit, and the second one is Theorem~\ref{ad:thm:main}.
+
+\emph{Corollary~\ref{ad:cor:dpp}.} For $0<t<1$ let $B_t=\{p:b(p)>t\}$, $T_t=P_AQ_{B_t}P_A$ and $X_t=\Tr T_t$. Then $b=\int_0^1\one_{B_t}\dd t$ and $T=\int_0^1T_t\dd t$. Since the square of the Hilbert--Schmidt norm is convex,
+\[
+ \Tr(T-T^2)\ \ge\ \int_0^1\Tr(T_t-T_t^2)\dd t=\int_0^1\cV(A,B_t)\dd t .
+\]
+\emph{First case:} $\int_{\{b>1/2\}}b\ge\frac12\int b$. For $t<\frac12$ we have $\abs{B_t}\ge\abs{\{b>\frac12\}}\ge\frac12\int b$, so $X_t\ge\frac12X\ge\frac12$, and by Theorem~\ref{ad:thm:main} $\cV(A,B_t)\ge c\,X^{1-1/d}\log(2+X)$ for these $t$. \emph{Second case:} $\int_{\{b\le1/2\}}b\ge\frac12\int b$. Since $P_Ab(-i\nabla)P_Ab(-i\nabla)P_A\le P_Ab(-i\nabla)^2P_A$,
+\[
+ \Tr(T-T^2)\ \ge\ (2\pi)^{-d}\abs A\int(b-b^2)\ \ge\ (2\pi)^{-d}\abs A\int_{\{b\le1/2\}}\tfrac12\,b\ \ge\ \tfrac14X .
+\]
+This is more than the claim. \qed
+
+\section{A fixed Fermi sea on the lattice}\label{ad:sec:fixed}
+We prove Theorem~\ref{ad:thm:lattice}(b) and (c). Let $B\subset\mathbb T^d$, $0<\abs B<(2\pi)^d$, let $\mathsf G=\{p\in\mathbb T^d:\phi_B(p)=0\}$ be the closed group of the translations that leave $B$ invariant, and $\mathsf L\subset\Z^d$ the group that is generated by the $n$ with $\widehat{\one_B}(n)\ne0$. We have $p\in\mathsf G$ if and only if $e^{ip\cdot n}=1$ for all these $n$. \emph{So $\mathsf G$ is finite if and only if $\mathsf L$ has the rank $d$, and $\mathsf G=\{0\}$ if and only if $\mathsf L=\Z^d$.} The constants $c,C>0$ in this section depend only on $B$ and $d$. By \eqref{ad:eq:Vformula}
+\begin{equation}\label{ad:eq:single}
+ \cV(A,B)\ge(2\pi)^{-2d}\,\abs{\widehat{\one_B}(n)}^2\,\phi_A(n)\qquad\text{for every }n\in\Z^d .
+\end{equation}
+
+\emph{Part (c).} If $\mathsf L=\Z^d$, then each unit vector $e_i$ is a finite sum of vectors $\pm n$ with $\widehat{\one_B}(n)\ne0$. Since $\phi_A$ is even and subadditive, \eqref{ad:eq:single} gives $\phi_A(e_i)\le C\,\cV(A,B)$, and $\abs{\partial A}=2\sum_i\phi_A(e_i)$.
+
+\emph{Part (b).} Let $\mathsf G$ be finite. We choose linearly independent vectors $n_1,\dots,n_d$ with $\widehat{\one_B}(n_i)\ne0$, and put $e=\max_i\phi_A(n_i)$. Since $A$ is finite and not empty, $\phi_A(n_i)\ge1$. So \eqref{ad:eq:single} gives $\cV(A,B)\ge c\,e\ge c$. Therefore we may assume that $\abs A$ is larger than a given constant, and that
+\begin{equation}\label{ad:eq:smalle}
+ e\le\abs A^{1-1/(2d)} ,
+\end{equation}
+because otherwise the claim is true. We repeat Section~\ref{ad:sec:log} with $D=d$. For this we need the two bounds for the almost-periods with the dimension $d$.
+
+These two bounds are proved in Appendix~\ref{app:lattice}. For $B$ we have $\abs{S_B(\epsilon)}\le C\epsilon^d$, because $\phi_B(p)$ is at least a constant times the distance of $p$ from the finite group $\mathsf G$. For $A$ we replace each point of $S_A(\epsilon)$ by a cell of the lattice that $n_1,\dots,n_d$ generate. Then the inequality of Brunn and Minkowski in $\R^d$ can be used, and \eqref{ad:eq:smalle} says that the cells cost little. The sum over the scales is the same as in Section~\ref{ad:sec:log}, and its second case does not occur.
+
+\begin{remark}[Chains and layers]\label{rem:rank}
+Let $B\subset\mathbb T^d$, $0<\abs B<(2\pi)^d$, be any fixed Fermi sea, and let $r$ be the rank of $\mathsf L$. Then $1\le r\le d$, because $\one_B$ is not constant, and
+\[
+ \cV(A,B)\ \ge\ c_B\,\abs A^{1-1/r}\log(2+\abs A)
+\]
+for every finite set $A\subset\Z^d$, $A\ne\emptyset$. For $r=d$ this is part (b). In general $Q_B$ does not connect different cosets of $\mathsf L$, so $\cV(A,B)$ is the sum of the contributions of the sets $A_i=A\cap(x_i+\mathsf L)$. The set $B$ is invariant under $\mathsf G$, so it comes from a set $B'$ in the torus $\mathbb T^d/\mathsf G$ of dimension $r$, and on each coset of $\mathsf L$, a copy of $\Z^r$, we have the same problem for $B'$. Only $p=0$ leaves $B'$ invariant, so part (b) in dimension $r$ applies. Since $n^{-1/r}\log(2+n)$ is a decreasing function of $n\ge1$ up to a constant factor, the sum of $\abs{A_i}^{1-1/r}\log(2+\abs{A_i})$ is at least a constant times the value for $\abs A=\sum_i\abs{A_i}$.
+\end{remark}
+
+\section{Balls, and the sharp constant for fixed sets}\label{ad:sec:balls}
+\emph{The order for balls.} Let $A$ be a ball with the radius $R\ge1$ and $B$ the unit ball in $\R^d$. Then $\phi_A(h)\le C\min(\abs hR^{d-1},R^d)$ and $\abs{\widehat{\one_B}(h)}^2\le C\min(1,\abs h^{-d-1})$. By \eqref{ad:eq:Vformula}
+\[
+ \cV(A,B)\le C\,R^{d-1}\Big(1+\int_1^R\frac{\dd r}r+R\int_R^\infty\frac{\dd r}{r^2}\Big)\le C'R^{d-1}\log(2+R) .
+\]
+Every pair of balls with $X$ bounded from below can be brought into this form by a dilation. The entropies of two balls depend only on $X$ and $\alpha$. For $0<\alpha<\infty$ they have the same order for large $X$ by \eqref{ad:eq:widom}.
+
+\emph{One of the two sets is a ball.} Theorem~\ref{thm:oneball} is proved in Appendix~\ref{app:oneball}. If $B$ is a ball, then $\abs{\widehat{\one_B}}^2$ is known explicitly. In \eqref{ad:eq:Vformula} we replace it by its decreasing rearrangement and $A$ by a ball. By Riesz's rearrangement inequality this can only lower the integral, and then we compare the two integrals for the ball.
+
+\emph{The sharp constant.} Theorem~\ref{ad:thm:sharp} is proved in Appendix~\ref{app:sharp}. The integral $J(A,B)$ depends only on how much of $\partial A$ and of $\partial B$ points in each direction. So by a theorem of Minkowski we can replace $A$ and $B$ by convex bodies with the same surface measures, and their volumes are not smaller. For convex bodies $J(A,B)$ is, up to the factor $2d$, a mixed volume of $A$ and of the projection body of $B$. Minkowski's inequality for mixed volumes and the inequality that Petty conjectured then give \eqref{ad:eq:Jbound}.
+
+For $d=2$ the constant for $\cV$ is $\pi^{-2}$, the same number as for two intervals in one dimension.
+
+\section{Discussion}\label{sec:discussion}
+Theorem~\ref{ad:thm:main} needs no regular Fermi surface. The logarithm is often explained by the jump of the momentum distribution at a smooth surface, but the lower bound holds for every set of occupied momenta, even if its boundary is a fractal or if it consists of many small pockets. What is used is only that each momentum is either occupied or empty, and Corollary~\ref{ad:cor:dpp} shows that even this can be relaxed. The method loses constants on each scale. It gives the right order of the minimum over all pairs, but not the sharp constant.
+
+We expect that \eqref{eq:balls} holds with the constant $1$, so that balls are the best sets.
+\begin{conjecture}\label{conj:balls}
+For all measurable sets $A,B\subset\R^d$, $d\ge1$, with $0<\abs A,\abs B<\infty$ we have $\cV(A,B)\ge\cV(A^*,B^*)$, where $A^*$ and $B^*$ are balls with the same volumes as $A$ and $B$.
+\end{conjecture}
+By Theorem~\ref{ad:thm:sharp} this is true for the leading terms of regular sets. If one of the two sets is a ball, Theorem~\ref{thm:oneball} proves it for small $X$, as in the work of Donoho and Stark \cite{DonohoStark}, and up to the factor $\theta_d$ for large $X$. Riesz's inequality alone cannot give more, because it forgets the zeros of the Bessel function. For operators with a Gaussian window the analogue of the conjecture is a theorem \cite{NicolaRiccardi}. We found no counterexample in numerical tests, for $d=1$ with several thousand pairs of finite unions of intervals, even after minimizing over the endpoints, and for $d=2$ with more than two hundred pairs of star-shaped sets. For $d=2$ two parallel squares have the same leading term as two discs, so the next term decides. With Euler's constant $\gamma_{\rm E}$ we find $\pi^2X^{-1/2}\,\cV=\log X+C+o(1)$ as $X\to\infty$, where $C=2(\gamma_{\rm E}+6\log2-2)=5.47\ldots$ for two discs and $C=2(\gamma_{\rm E}+\log2\pi+1)=6.83\ldots$ for two squares. For discs this follows from \eqref{ad:eq:Vformula}, where $\widehat{\one_B}$ is a Bessel function. For squares $T$ is a tensor product, and the known expansion for two intervals can be used. So the discs are better.
+
+A weaker statement would already be interesting.
+\begin{question}\label{q:constant}
+Is the constant of two balls a lower bound for all pairs, that is, does
+\[
+ \liminf_{X\to\infty}\ \inf_{(2\pi)^{-d}\abs A\abs B=X}\ \frac{\cV(A,B)}{X^{1-1/d}\log X}\ =\ \frac{\omega_{d-1}\,\omega_d^{2/d-1}}{2\pi^2}
+\]
+hold for every $d\ge1$ (with $\omega_0=1$)?
+\end{question}
+This would follow from Conjecture~\ref{conj:balls}. By Theorem~\ref{ad:thm:main} the left side is positive, and by the example of two balls it is at most the right side.
+\begin{question}\label{q:stability}
+Let $d\ge3$, and let $A_n,B_n\subset\R^d$ be measurable sets of finite positive volume, with the mean numbers $X_n$, such that
+\[
+ X_n\to\infty\qquad\text{and}\qquad\frac{\cV(A_n,B_n)}{\cV(A_n^*,B_n^*)}\to1 .
+\]
+Are there ellipsoids $E_n$ with $\abs{E_n}=\abs{A_n}$ such that $\abs{A_n\setminus E_n}/\abs{A_n}\to0$?
+\end{question}
+For the dilations of fixed regular sets the answer is yes, by the case of equality in \eqref{ad:eq:Jbound}. For $d=2$ it is no, because two parallel squares have the same leading term as two discs.
+\begin{question}\label{q:lattice}
+How does the best constant $c_B$ in Theorem~\ref{ad:thm:lattice}(b) depend on the Fermi sea $B$?
+\end{question}
+For $d\ge2$ it must tend to zero if $B$ approaches a Fermi sea of decoupled chains. A bound in terms of a few Fourier coefficients of $\one_B$ would show how the entanglement of weakly coupled chains or layers grows from one dimension to $d$ dimensions.
+\begin{question}\label{q:interacting}
+Does a lower bound of the order $X^{1-1/d}\log X$, with a constant that does not depend on the region, hold for the entanglement entropy of all regions in the ground state of an interacting Fermi liquid?
+\end{question}
+Our proof uses the formula \eqref{ad:eq:Vformula}, which holds only for quasi-free states. For interacting fermions the question of Eisert, Cramer and Plenio remains open.
+
+\appendix
+\section{The almost-periods for a fixed Fermi sea on the lattice}\label{app:lattice}
+We complete the proof of Theorem~\ref{ad:thm:lattice}(b), with the notation of Section~\ref{ad:sec:fixed}.
+
+\emph{The almost-periods of $B$.} There is $c>0$ with $\phi_B(p)\ge c\,\dist(p,\mathsf G)$. (The argument is in \cite{FZ2}.) Since $\phi_B$ is continuous and invariant under $\mathsf G$, and positive outside of $\mathsf G$, we have to show this only for small $p$. Let $0<\rho<\pi$ be so small that $\mathsf G$ has no point $p$ with $0<\abs p\le\rho$, and let $c_1>0$ be the minimum of $\phi_B$ for $\frac\rho2\le\abs p\le\rho$. For $0<\abs p<\frac\rho2$ there is an integer $n\le\rho/\abs p$ with $\frac\rho2\le\abs{np}\le\rho$, and $c_1\le\phi_B(np)\le n\,\phi_B(p)$. So $\phi_B(p)\ge c_1\abs p/\rho$. It follows that $\abs{S_B(\epsilon)}\le C\epsilon^d$ for all $\epsilon>0$. As in the proof of Proposition~\ref{ad:prop:function}, we choose $\epsilon$ such that $\norm s_1^2\,C\epsilon^d=\frac12(2\pi)^d\norm s_2^2$ and get
+\begin{equation}\label{ad:eq:functionB}
+ \int_{\mathbb T^d}\abs{\widehat s}^2\phi_B\ \ge\ c\,\norm s_2^2\,m^{-1/d},\qquad m=\norm s_1^2/\norm s_2^2 .
+\end{equation}
+
+\emph{The almost-periods of $A$.} Let $Q=\{\sum_it_in_i:0\le t_i\le1\}\subset\R^d$, and let $w(\epsilon)$ be the Lebesgue measure of $S_A(\epsilon)+Q$ in $\R^d$. We have $Q+Q=Q+\{\sum_{i\in I}n_i:I\subset\{1,\dots,d\}\}$, and $\phi_A(\sum_{i\in I}n_i)\le d\,e$. So
+\[
+ \big(S_A(\epsilon)+Q\big)+\big(S_A(\epsilon)+Q\big)\subset S_A(2\epsilon+de)+Q,
+\]
+and by the inequality of Brunn and Minkowski $w(2\epsilon+de)\ge2^dw(\epsilon)$. With $\bar w(x)=w(x-de)$ for $x\ge de$ this is $\bar w(2x)\ge2^d\,\bar w(x)$. Moreover
+\begin{equation}\label{ad:eq:wcount}
+ \abs{S_A(\epsilon)}\ \le\ w(\epsilon)\ \le\ \abs Q\,\abs{S_A(\epsilon)} .
+\end{equation}
+The second inequality is clear. For the first one we note that $\Z^d$ consists of $\abs Q$ cosets of the lattice generated by the $n_i$. One of them contains at least $\abs{S_A(\epsilon)}/\abs Q$ points of $S_A(\epsilon)$, and the translates of $Q$ by the points of one coset have no common interior points. Let $\epsilon_j=2^{-j-1}\abs A\ge de$ and $j\ge1$. By Lemma~\ref{ad:lem:levels} $\bar w(\frac12\abs A)\le w(\frac12\abs A)\le2\abs Q\abs A$, and so
+\begin{equation}\label{ad:eq:sigmaA}
+ \sigma_j=\abs{S_A(\epsilon_j)}\le\bar w(\epsilon_j+de)\le\bar w(2\epsilon_j)\le2^{-d(j-1)}\,\bar w(\tfrac12\abs A)\le C\,2^{-dj}\abs A .
+\end{equation}
+For $j=0$ this is true too. By \eqref{ad:eq:smalle} the condition $\epsilon_j\ge de$ holds for all $j<N$, where $N$ is the largest integer with $2^N\le\abs A^{1/(2d)}/(2d)$. If $\abs A$ is large, then $N\ge\frac{\log_2\abs A}{4d}$.
+
+\emph{The end.} With $s_j$ and $a_j$ as in Section~\ref{ad:sec:log} the inequalities \eqref{ad:eq:sj} and \eqref{ad:eq:lip} hold. With \eqref{ad:eq:functionB} and \eqref{ad:eq:sigmaA} we get for $j<N$
+\[
+ I_j\ge\frac{\epsilon_j}{\sigma_j}\int_{\mathbb T^d}\abs{\widehat s_j}^2\phi_B\ge\frac{c\,\epsilon_j}{4a_j}\,(4\sigma_ja_j)^{-1/d}\ge c'\abs A^{1-1/d}a_j^{-(1+1/d)} .
+\]
+So as in \eqref{ad:eq:sum}
+\[
+ \cV(A,B)\ge c\,\abs A^{1-1/d}N\Big(\frac{\sigma_N}{\sigma_0}\Big)^{(1+1/d)/N} .
+\]
+Here $\sigma_N\ge1$, since $0\in S_A(\epsilon_N)$, and $\sigma_0\le2\abs A$. So the last factor is at least $(2\abs A)^{-2/N}\ge2^{-16d}$ for $N\ge\frac{\log_2\abs A}{4d}$ and $\abs A\ge2$. \emph{For a fixed set $B$ the second case of Section~\ref{ad:sec:log} is not needed, because $\sigma_N\ge1$.} This proves (b).\qed
+
+\section{Proof of the sharp constant}\label{app:sharp}
+\emergencystretch=3em
+\emph{Proof of Theorem~\ref{ad:thm:sharp}.} Let $\mu_A$ be the measure on the unit sphere with $\int f\dd\mu_A=\int_{\partial A}f(\nu_A)\dd\mathcal H^{d-1}$, and $\mu_B$ the same for $B$. The integral $J(A,B)=\iint\abs{u\cdot v}\dd\mu_A(u)\dd\mu_B(v)$ depends only on these measures. By the theorem of Gauss their centers of mass are zero, and they are not concentrated on a great sphere, because $A$ and $B$ are bounded and have a positive volume. By Minkowski's existence theorem \cite[Section~8.2]{Schneider} there are convex bodies $K_A$, $K_B$ with $\mu_{K_A}=\mu_A$ and $\mu_{K_B}=\mu_B$. So $J(A,B)=J(K_A,K_B)$.
+
+\emph{Step 1: $\abs{K_A}\ge\abs A$ and $\abs{K_B}\ge\abs B$.} Let $h_K(u)=\max_{x\in K}x\cdot u$ be the support function of a convex body. We translate $K_A$ such that $0$ is an interior point. By Wulff's inequality, the isoperimetric inequality for the surface energy $h_K$, see \cite[Chapter~20]{Maggi},
+\[
+ d\,\abs{K_A}=\int h_{K_A}\dd\mu_{K_A}=\int_{\partial A}h_{K_A}(\nu_A)\dd\mathcal H^{d-1}\ge d\,\abs{K_A}^{1/d}\abs A^{1-1/d} ,
+\]
+with equality only if $A$ is a translate of $K_A$ up to a null set.
+
+\emph{Step 2: convex bodies.} The projection body $\Pi K$ of a convex body $K$ has the support function $h_{\Pi K}(u)=\frac12\int\abs{u\cdot v}\dd\mu_K(v)$, the volume of the projection of $K$ onto the hyperplane $u^\perp$. So
+\[
+ J(K_A,K_B)=2\int h_{\Pi K_B}\dd\mu_{K_A}\ge2d\,\abs{K_A}^{1-1/d}\,\abs{\Pi K_B}^{1/d}
+\]
+by Minkowski's inequality for mixed volumes \cite[Section~7.2]{Schneider}, with equality if and only if $K_A$ is, up to a translation, a dilation of $\Pi K_B$ (and note that $\Pi(MK)=\abs{\det M}\,M^{-{\rm T}}\Pi K$). The inequality that Petty conjectured says
+\begin{equation}\label{ad:eq:petty}
+ \abs{\Pi K}\ \ge\ \omega_{d-1}^d\,\omega_d^{2-d}\,\abs K^{d-1},
+\end{equation}
+with equality for balls, whose projection body is a ball with the radius $\omega_{d-1}R^{d-1}$. For $d=2$ the body $\Pi K$ is the difference body $K-K$, rotated by a right angle, and \eqref{ad:eq:petty} is $\abs{K-K}\ge4\abs K$, the inequality of Brunn and Minkowski. For $d=3$ it is proved in \cite{CFLXX}, and for $d\ge4$ in \cite{OpenAIPetty}. With Step~1 this gives \eqref{ad:eq:Jbound}. For balls all inequalities are equalities. If we take $K_A=\Pi K_B$ in \eqref{ad:eq:Jbound}, we see that \eqref{ad:eq:Jbound} for convex sets implies \eqref{ad:eq:petty}.
+
+\emph{Step 3: the constants.} We insert \eqref{ad:eq:Jbound} into \eqref{ad:eq:widom}, with $\log t=\frac1d\log X+O(1)$ and $t^{d-1}(\abs A\abs B)^{1-1/d}=\allowbreak(2\pi)^{d-1}X^{1-1/d}$. So the constant for $\cV$ is
+\[
+ (2\pi)^{-(d+1)}\cdot\frac1d\cdot2d\,\omega_{d-1}\omega_d^{2/d-1}(2\pi)^{d-1}=\frac1{2\pi^2}\,\omega_{d-1}\omega_d^{2/d-1} ,
+\]
+and the quotient of the two constants in \eqref{ad:eq:widom} is $\frac{1+\alpha}{24\alpha}(2\pi)^2=\frac{(1+\alpha)\pi^2}{6\alpha}$.\qed
+
+\emph{The case of equality.} For $d\ge4$, \eqref{ad:eq:Jbound} also follows directly from Wulff's inequality and \cite[Theorem~6.1]{OpenAIPetty}. The papers \cite{CFLXX,OpenAIPetty} also contain the case of equality. It follows that for $d\ge3$ there is equality in \eqref{ad:eq:Jbound} only if $B=MK$ and $A=M^{-{\rm T}}K$ with a ball $K$ and an invertible matrix $M$, up to translations, dilations and null sets.
+
+\section{Proof for one ball}\label{app:oneball}
+We prove Theorem~\ref{thm:oneball}. By a dilation we may assume that $B$ is the unit ball, and we choose $A^*$ with center $0$. Let $u=(2\pi)^{-2d}\abs{\widehat{\one_B}}^2$, and let $u^*$ be its symmetric decreasing rearrangement. Since $\phi_A(h)=\abs A-\abs{A\cap(A+h)}$ and $\int u=\int u^*$, \eqref{ad:eq:Vformula} and Riesz's rearrangement inequality give
+\[
+ \cV(A,B)=\int u\,\phi_A\ \ge\ \int u^*\phi_{A^*} .
+\]
+The function $u$ depends only on $\abs h$. It is a constant times $\abs h^{-d}J_{d/2}(\abs h)^2$ with a Bessel function, it is strictly decreasing near zero, and outside every neighborhood of zero it stays below a constant strictly smaller than $u(0)$. So $u^*=u$ in a ball $\abs h\le\rho_d$. If $A^*$ has radius $R\le\frac12\rho_d$, then $\phi_{A^*}$ is constant for $\abs h\ge\rho_d$, and $\int u^*\phi_{A^*}=\int u\,\phi_{A^*}=\cV(A^*,B)$. This is the claim for small $X$.
+
+For large $\abs h$ the asymptotic formula for Bessel functions gives $u(h)=2C\cos^2(\abs h-\frac{(d+1)\pi}4)\,\abs h^{-d-1}+O(\abs h^{-d-2})$ with a number $C>0$. We compute the volume of the set where $u>\lambda$ in polar coordinates. As $\lambda\to0$ it is
+\[
+ (1+o(1))\,\omega_d\,\frac1\pi\int_0^\pi\Big(\frac{2C\cos^2t}\lambda\Big)^{\frac d{d+1}}\dd t ,
+\]
+and so $u^*(h)=(\theta_d+o(1))\,C\,\abs h^{-d-1}$ as $\abs h\to\infty$. Moreover $\phi_{A^*}(h)=\omega_{d-1}R^{d-1}\abs h\,(1+O(\abs h/R))$ for $\abs h\le R$ (with $\omega_0=1$), and $\phi_{A^*}\le\abs{A^*}$. As $R\to\infty$, both integrals are therefore given by the shells $1\le\abs h\le R$ up to terms of the order $R^{d-1}$. Since the mean value of $2\cos^2t$ is $1$, we obtain
+\[
+ \int u\,\phi_{A^*}=(1+o(1))\,C\,d\,\omega_d\,\omega_{d-1}R^{d-1}\log R,\qquad \int u^*\phi_{A^*}=(\theta_d+o(1))\,C\,d\,\omega_d\,\omega_{d-1}R^{d-1}\log R ,
+\]
+and the quotient tends to $\theta_d$. The last statement of the theorem follows, because the Fourier transform exchanges the roles of the two sets, $\cV(A,B)=\cV(B,-A)$.\qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AbreuSpeckbacher} L. D. Abreu and M. Speckbacher, Optimal concentration in the Paley--Wiener space, preprint, July 2026, arXiv:2607.19192.
+\bibitem{AmreinBerthier} W. O. Amrein and A. M. Berthier, On support properties of $L^p$-functions and their Fourier transforms, J. Funct. Anal. \textbf{24} (1977), 258--267.
+\bibitem{AHIM} R. Azimifard, K. Hughes, A. Israel and A. Mayeli, Plunge bounds for Fourier concentration on Minkowski regular domains, preprint, December 2026, arXiv:2612.33822.
+\bibitem{CFLXX} S. Chen, Y. Feng, Y. Li, D. Xi and L. Xu, Petty's conjectured projection inequality in dimension three, preprint, August 2026, MathSciDoc:2608.23001.
+\bibitem{CostinLebowitz} O. Costin and J. L. Lebowitz, Gaussian fluctuation in random matrices, Phys. Rev. Lett. \textbf{75} (1995), 69--72.
+\bibitem{DamLarsen} M. Dam Larsen, Spectral estimates for Wiener--Hopf operators with applications to area laws, PhD thesis, University of Copenhagen, 2026. Chapter~3 is joint work with S. Fournais, R. Seiringer and J. P. Solovej.
+\bibitem{Dixmerias} M. Dixmerias, J. Verstraten, C. Daix, B. Peaudecerf, T. de Jongh and T. Yefsah, Fluctuation thermometry of an atom-resolved quantum gas: beyond the fluctuation-dissipation theorem, Phys. Rev. Lett. \textbf{137} (2026), 123401.
+\bibitem{DonohoStark} D. L. Donoho and P. B. Stark, A note on rearrangements, spectral concentration, and the zero-order prolate spheroidal wavefunction, IEEE Trans. Inform. Theory \textbf{39} (1993), 257--260.
+\bibitem{ECP} J. Eisert, M. Cramer and M. B. Plenio, Colloquium: Area laws for the entanglement entropy, Rev. Mod. Phys. \textbf{82} (2010), 277--306.
+\bibitem{FHM} M. Fannes, B. Haegeman and M. Mosonyi, Entropy growth of shift-invariant states on a quantum spin chain, J. Math. Phys. \textbf{44} (2003), 6005--6019.
+\bibitem{FZ1} S. Farkas and Z. Zimbor\'as, On the sharpness of the zero-entropy-density conjecture, J. Math. Phys. \textbf{46} (2005), 123301.
+\bibitem{FZ2} S. Farkas and Z. Zimbor\'as, The von Neumann entropy asymptotics in multidimensional fermionic systems, J. Math. Phys. \textbf{48} (2007), 102110.
+\bibitem{Feller} W. Feller, An Introduction to Probability Theory and Its Applications, Vol.~II, second edition, Wiley, New York, 1971.
+\bibitem{GarciaOrtega} M. \'A. Garc\'ia-Ferrero and J. Ortega-Cerd\`a, Stability of the concentration inequality on polynomials, Comm. Math. Phys. \textbf{406} (2025), 112.
+\bibitem{Gardner} R. J. Gardner, The Brunn--Minkowski inequality, Bull. Amer. Math. Soc. \textbf{39} (2002), 355--405.
+\bibitem{Gioev} D. Gioev, Szeg\H o limit theorem for operators with discontinuous symbols and applications to entanglement entropy, Int. Math. Res. Not. \textbf{2006}, 95181.
+\bibitem{GioevKlich} D. Gioev and I. Klich, Entanglement entropy of fermions in any dimension and the Widom conjecture, Phys. Rev. Lett. \textbf{96} (2006), 100503.
+\bibitem{HLS} R. C. Helling, H. Leschke and W. Spitzer, A special case of a conjecture by Widom with implications to fermionic entanglement entropy, Int. Math. Res. Not. \textbf{2011}, 1451--1482.
+\bibitem{HKPV} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, Determinantal processes and independence, Probab. Surv. \textbf{3} (2006), 206--229.
+\bibitem{Klich} I. Klich, Lower entropy bounds and particle number fluctuations in a Fermi sea, J. Phys. A \textbf{39} (2006), L85--L91.
+\bibitem{Kneser} M. Kneser, Summenmengen in lokalkompakten abelschen Gruppen, Math. Z. \textbf{66} (1956), 88--110.
+\bibitem{KDL} A. Kulikov and M. Dam Larsen, Sharp estimates for eigenvalues of localization operators with applications to area laws, preprint, March 2026, arXiv:2603.23832.
+\bibitem{LandauWidom} H. J. Landau and H. Widom, Eigenvalue distribution of time and frequency limiting, J. Math. Anal. Appl. \textbf{77} (1980), 469--481.
+\bibitem{LSS} H. Leschke, A. V. Sobolev and W. Spitzer, Scaling of R\'enyi entanglement entropies of the free Fermi-gas ground state: a rigorous proof, Phys. Rev. Lett. \textbf{112} (2014), 160403.
+\bibitem{LiebLoss} E. H. Lieb and M. Loss, Analysis, second edition, Amer. Math. Soc., Providence, RI, 2001.
+\bibitem{Lutwak} E. Lutwak, On a conjectured projection inequality of Petty, in: Integral Geometry and Tomography (Arcata, CA, 1989), Contemp. Math. \textbf{113}, Amer. Math. Soc., Providence, RI, 1990, 171--182.
+\bibitem{Macbeath} A. M. Macbeath, On measure of sum sets. II. The sum-theorem for the torus, Proc. Cambridge Philos. Soc. \textbf{49} (1953), 40--43.
+\bibitem{Maggi} F. Maggi, Sets of Finite Perimeter and Geometric Variational Problems, Cambridge University Press, Cambridge, 2012.
+\bibitem{MRS} F. Marceca, J. L. Romero and M. Speckbacher, Eigenvalue estimates for Fourier concentration operators on two domains, Arch. Ration. Mech. Anal. \textbf{248} (2024), 35.
+\bibitem{Mayeli} A. Mayeli, Trace-defect bounds for discrete Fourier concentration operators, preprint, September 2026, arXiv:2609.12226.
+\bibitem{NicolaRiccardi} F. Nicola and F. Riccardi, The quantitative isoperimetric inequality for the Hilbert--Schmidt norm of localization operators, J. Fourier Anal. Appl. \textbf{31} (2025), 12.
+\bibitem{OpenAIPetty} OpenAI, Petty's projection-volume conjecture in dimensions at least four, preprint, September 24, 2026, github.com/openai/math.
+\bibitem{Schneider} R. Schneider, Convex Bodies: The Brunn--Minkowski Theory, second edition, Cambridge University Press, Cambridge, 2014.
+\bibitem{Sobolev13} A. V. Sobolev, Pseudo-differential operators with discontinuous symbols: Widom's conjecture, Mem. Amer. Math. Soc. \textbf{222} (2013), no.~1043.
+\bibitem{Sobolev15} A. V. Sobolev, Wiener--Hopf operators in higher dimensions: the Widom conjecture for piece-wise smooth domains, Integral Equations Operator Theory \textbf{81} (2015), 435--449.
+\bibitem{Soshnikov00} A. Soshnikov, Determinantal random point fields, Russian Math. Surveys \textbf{55} (2000), 923--975.
+\bibitem{Soshnikov02} A. Soshnikov, Gaussian limit for determinantal random point fields, Ann. Probab. \textbf{30} (2002), 171--187.
+\bibitem{Torquato} S. Torquato, Hyperuniform states of matter, Phys. Rep. \textbf{745} (2018), 1--95.
+\bibitem{Widom82} H. Widom, On a class of integral operators with discontinuous symbol, in: Toeplitz Centennial, Oper. Theory Adv. Appl. \textbf{4}, Birkh\"auser, Basel, 1982, 477--500.
+\bibitem{Wolf} M. M. Wolf, Violation of the entropic area law for fermions, Phys. Rev. Lett. \textbf{96} (2006), 010404.
+\end{thebibliography}
+
+\end{document}
